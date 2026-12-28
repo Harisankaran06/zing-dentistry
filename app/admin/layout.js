@@ -1,43 +1,27 @@
-'use client';
+import AdminLayoutClient from '@/components/admin/AdminLayoutClient.jsx';
 
-import { useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import AdminSidebar from '@/components/admin/AdminSidebar.jsx';
-import AdminTopBar from '@/components/admin/AdminTopBar.jsx';
-import AddPatientModal from '@/components/admin/AddPatientModal.jsx';
+export const metadata = {
+  title: 'Admin | Zing Dentistry',
+  manifest: '/manifest.json',
+  robots: {
+    index: false,
+    follow: false,
+  },
+  appleWebApp: {
+    capable: true,
+    title: 'Zing Admin',
+    statusBarStyle: 'default',
+  },
+  icons: {
+    icon: '/icons/icon-192.png',
+    apple: '/icons/apple-touch-icon.png',
+  },
+};
+
+export const viewport = {
+  themeColor: '#3D1F5C',
+};
 
 export default function AdminLayout({ children }) {
-  const [addPatientOpen, setAddPatientOpen] = useState(false);
-  const pathname = usePathname();
-  const router = useRouter();
-
-  if (pathname === '/admin/login') {
-    return <>{children}</>;
-  }
-
-  const handleSearch = (query) => {
-    if (query.trim()) {
-      router.push(`/admin/patients?query=${encodeURIComponent(query.trim())}`);
-    }
-  };
-
-  return (
-    <div className="flex min-h-screen bg-[#FBF7F5]">
-      <AdminSidebar onAddPatient={() => setAddPatientOpen(true)} />
-
-      <div className="flex-1 flex flex-col min-w-0">
-        <AdminTopBar
-          onAddPatient={() => setAddPatientOpen(true)}
-          onSearch={handleSearch}
-        />
-
-        <main className="flex-1 p-4 lg:p-6">{children}</main>
-      </div>
-
-      <AddPatientModal
-        isOpen={addPatientOpen}
-        onClose={() => setAddPatientOpen(false)}
-      />
-    </div>
-  );
+  return <AdminLayoutClient>{children}</AdminLayoutClient>;
 }

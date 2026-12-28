@@ -24,11 +24,23 @@ export default function BookPage() {
     setLoading(true);
     setError('');
     const { error } = await supabase.from('appointments').insert(form);
-    setLoading(false);
     if (error) {
+      setLoading(false);
       setError("Couldn't send your request. Please try again or call us at +91 98415 84996.");
       return;
     }
+
+    // Trigger admin push notification in the background (never blocks booking).
+    fetch('/api/push/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        preferred_date: form.preferred_date,
+        time_slot: form.time_slot,
+      }),
+    }).catch(() => {});
+
+    setLoading(false);
     setSubmitted(true);
   };
 

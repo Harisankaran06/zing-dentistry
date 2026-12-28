@@ -1,0 +1,32 @@
+{
+  "name": "Zing Dentistry Admin",
+  "short_name": "Zing Admin",
+  "description": "Manage appointments, patients, and clinic updates for Zing Dentistry in Anna Nagar East, Chennai.",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#3D1F5C",
+  "theme_color": "#3D1F5C",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
+

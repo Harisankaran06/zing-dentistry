@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Settings, Save, CheckCircle2, ShieldCheck, Mail, Building, Key } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
+import PushNotificationCard from '@/components/admin/PushNotificationCard.jsx';
 
 export default function AdminSettingsPage() {
   const router = useRouter();
@@ -110,6 +111,9 @@ export default function AdminSettingsPage() {
           </div>
         </div>
       </div>
+
+      {/* Appointment Push Notification Settings */}
+      <PushNotificationCard />
 
       {/* Clinic Details Form */}
       <form
