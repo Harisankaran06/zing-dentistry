@@ -1,8 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { supabase } from '@/lib/supabaseClient';
 import Link from 'next/link';
-import { MapPin, Clock, Phone, ArrowLeft } from 'lucide-react';
+import { Clock, Phone, ArrowLeft } from 'lucide-react';
 
 const TIME_SLOTS = ['Morning 10-1', 'Afternoon 1-4', 'Evening 4-8'];
 
@@ -23,22 +22,23 @@ export default function BookPage() {
     e.preventDefault();
     setLoading(true);
     setError('');
-    const { error } = await supabase.from('appointments').insert(form);
-    if (error) {
+    try {
+      const res = await fetch('/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setLoading(false);
+        setError(json.error || "Couldn't send your request. Please try again or call us at +91 98415 84996.");
+        return;
+      }
+    } catch {
       setLoading(false);
       setError("Couldn't send your request. Please try again or call us at +91 98415 84996.");
       return;
     }
-
-    // Trigger admin push notification in the background (never blocks booking).
-    fetch('/api/push/notify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        preferred_date: form.preferred_date,
-        time_slot: form.time_slot,
-      }),
-    }).catch(() => {});
 
     setLoading(false);
     setSubmitted(true);
