@@ -6,6 +6,8 @@ import { MoveHorizontal } from 'lucide-react';
 export default function BeforeAfterSlider({
   beforeImage,
   afterImage,
+  beforeAlt,
+  afterAlt,
   title = 'Smile Transformation',
   category = 'Cosmetic Dentistry',
   description = 'Aesthetic dental procedure with natural results.',
@@ -67,7 +69,13 @@ export default function BeforeAfterSlider({
       {/* Slider Visual Container */}
       <div
         ref={containerRef}
-        className="relative h-64 sm:h-80 w-full overflow-hidden select-none cursor-ew-resize touch-none"
+        role="slider"
+        aria-label={`Before and after comparison for ${title}`}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(sliderPosition)}
+        tabIndex={0}
+        className="relative aspect-[16/9] w-full overflow-hidden select-none cursor-ew-resize touch-none bg-[#FBF7F5] focus:outline-none focus:ring-2 focus:ring-[#F0507B]"
         onMouseDown={(e) => {
           setIsDragging(true);
           handleMove(e.clientX);
@@ -76,36 +84,41 @@ export default function BeforeAfterSlider({
           setIsDragging(true);
           handleMove(e.touches[0].clientX);
         }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') setSliderPosition((p) => Math.max(0, p - 5));
+          if (e.key === 'ArrowRight') setSliderPosition((p) => Math.min(100, p + 5));
+        }}
       >
         {/* AFTER IMAGE (Bottom layer, full width) */}
         <img
           src={afterImage}
-          alt={`${title} - Completed smile transformation result at Zing Dentistry, Anna Nagar East`}
-          className="absolute inset-0 w-full h-full object-cover"
+          alt={afterAlt || `${title} - Completed smile transformation result at Zing Dentistry, Anna Nagar East`}
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+          draggable={false}
         />
-        <div className="absolute bottom-3 right-3 bg-[#3D1F5C]/80 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm z-10">
+        <div className="absolute bottom-3 right-3 bg-[#3D1F5C]/80 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm z-10 pointer-events-none">
           AFTER
         </div>
 
-        {/* BEFORE IMAGE (Top layer, clipped by width) */}
+        {/* BEFORE IMAGE (Top layer, clipped cleanly via clip-path so it never squishes) */}
         <div
-          className="absolute inset-0 overflow-hidden"
-          style={{ width: `${sliderPosition}%` }}
+          className="absolute inset-0 pointer-events-none"
+          style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
         >
           <img
             src={beforeImage}
-            alt={`${title} - Initial smile presentation prior to treatment at Zing Dentistry`}
-            className="absolute top-0 left-0 max-w-none h-full object-cover"
-            style={{ width: containerRef.current ? `${containerRef.current.offsetWidth}px` : '100%' }}
+            alt={beforeAlt || `${title} - Initial smile presentation prior to treatment at Zing Dentistry`}
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+            draggable={false}
           />
-          <div className="absolute bottom-3 left-3 bg-[#F0507B]/90 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm z-10">
+          <div className="absolute bottom-3 left-3 bg-[#F0507B]/90 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm z-10 pointer-events-none">
             BEFORE
           </div>
         </div>
 
         {/* DRAG HANDLE BAR */}
         <div
-          className="absolute top-0 bottom-0 w-1 bg-white shadow-2xl z-20"
+          className="absolute top-0 bottom-0 w-1 bg-white shadow-2xl z-20 pointer-events-none"
           style={{ left: `calc(${sliderPosition}% - 2px)` }}
         >
           <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-[#3D1F5C] shadow-lg flex items-center justify-center border-2 border-[#F0507B] text-xs transition-transform active:scale-110">
@@ -122,7 +135,7 @@ export default function BeforeAfterSlider({
           </span>
         )}
         <h3 className="text-lg font-serif font-bold text-[#3D1F5C] mb-1">{title}</h3>
-        <p className="text-xs text-gray-500 line-clamp-2">{description}</p>
+        <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{description}</p>
       </div>
     </div>
   );
