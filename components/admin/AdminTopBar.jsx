@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Search, Plus, Bell } from 'lucide-react';
 
 export default function AdminTopBar({ onAddPatient, onSearch }) {
@@ -29,13 +30,14 @@ export default function AdminTopBar({ onAddPatient, onSearch }) {
 
       <div className="flex-1" />
 
-      <button
-        type="button"
+      <Link
+        href="/admin/settings"
         className="p-2 rounded-full text-[#3D1F5C]/70 hover:bg-[#3D1F5C]/5 transition-colors"
-        aria-label="Notifications"
+        aria-label="Notification settings"
+        title="Appointment Alert Settings"
       >
         <Bell className="w-5 h-5" strokeWidth={1.75} />
-      </button>
+      </Link>
 
       <button
         type="button"

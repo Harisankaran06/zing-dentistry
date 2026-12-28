@@ -39,7 +39,7 @@ export default function AdminLayoutClient({ children }) {
           onSearch={handleSearch}
         />
 
-        <main className="flex-1 p-4 lg:p-6">{children}</main>
+        <main className="flex-1 p-4 pb-24 md:pb-6 lg:p-6">{children}</main>
       </div>
 
       <AddPatientModal
