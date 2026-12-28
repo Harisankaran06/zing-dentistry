@@ -326,12 +326,12 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
             <Reveal className="md:col-span-5">
-              <div className="relative mx-auto max-w-sm">
+              <div className="relative mx-auto max-w-xs sm:max-w-sm">
                 <div className="absolute inset-0 bg-[#F0507B]/30 rounded-3xl blur-2xl transform rotate-3" />
                 <img
                   src="/images/img.new.PNG"
                   alt="Dr. Vidya, Chief Dental Surgeon at Zing Dentistry clinic in Anna Nagar East, Chennai"
-                  className="relative rounded-3xl shadow-2xl border-4 border-white/20 w-full object-cover max-h-[420px]"
+                  className="relative block rounded-3xl shadow-2xl border-4 border-white/20 w-full aspect-[4/5] object-cover object-[50%_15%]"
                 />
               </div>
             </Reveal>
