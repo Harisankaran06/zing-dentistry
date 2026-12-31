@@ -1,15 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import AdminSidebar from '@/components/admin/AdminSidebar.jsx';
-import AdminTopBar from '@/components/admin/AdminTopBar.jsx';
 import AddPatientModal from '@/components/admin/AddPatientModal.jsx';
 
 export default function AdminLayoutClient({ children }) {
   const [addPatientOpen, setAddPatientOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
 
   useEffect(() => {
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
@@ -23,23 +21,14 @@ export default function AdminLayoutClient({ children }) {
     return <>{children}</>;
   }
 
-  const handleSearch = (query) => {
-    if (query.trim()) {
-      router.push(`/admin/patients?query=${encodeURIComponent(query.trim())}`);
-    }
-  };
-
   return (
-    <div className="flex min-h-screen bg-[#FBF7F5]">
+    <div className="flex min-h-screen bg-[#F6F2F9] bg-[radial-gradient(ellipse_at_top,_rgba(240,80,123,0.09),_transparent_50%)]">
       <AdminSidebar onAddPatient={() => setAddPatientOpen(true)} />
 
       <div className="flex-1 flex flex-col min-w-0">
-        <AdminTopBar
-          onAddPatient={() => setAddPatientOpen(true)}
-          onSearch={handleSearch}
-        />
-
-        <main className="flex-1 p-4 pb-24 md:pb-6 lg:p-6">{children}</main>
+        <main className="flex-1 w-full px-4 pt-5 pb-32 sm:px-6 md:px-8 md:py-8">
+          {children}
+        </main>
       </div>
 
       <AddPatientModal

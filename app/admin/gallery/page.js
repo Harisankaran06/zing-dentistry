@@ -116,12 +116,20 @@ export default function AdminGallery() {
   if (checkingAuth) return <p className="text-center py-20 text-gray-500">Checking session…</p>;
 
   return (
-    <div className="min-h-screen bg-purple-50 py-10 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-2xl font-bold text-purple-900">Smile gallery</h1>
-          <Link href="/admin" className="text-sm font-semibold text-purple-800">← Back to dashboard</Link>
+    <div className="max-w-5xl mx-auto space-y-6">
+      <div className="flex justify-between items-center flex-wrap gap-3">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F0507B]">
+            Zing Dentistry · Portfolio
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D1F5C] mt-0.5">
+            Smile Gallery
+          </h1>
         </div>
+        <Link href="/admin" className="text-sm font-semibold text-[#3D1F5C] hover:text-[#F0507B]">
+          ← Back to dashboard
+        </Link>
+      </div>
 
         <form onSubmit={handleUpload} className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 mb-8">
           <h2 className="text-lg font-semibold text-purple-900 mb-4">Add a before / after</h2>
@@ -209,7 +217,6 @@ export default function AdminGallery() {
             ))}
           </div>
         )}
-      </div>
     </div>
   );
 }

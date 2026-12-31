@@ -58,7 +58,7 @@ export async function POST(request) {
     notification = await sendAdminPush({
       title: 'Zing Dentistry',
       body: 'You have a new appointment request — tap to review.',
-      url: '/admin',
+      url: '/admin/appointments',
       tag: `zing-appointment-${Date.now()}`,
     });
   } catch (err) {

@@ -5,8 +5,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   CalendarDays,
   Users,
+  ClipboardList,
   UserPlus,
-  Images,
   Settings,
   Stethoscope,
   LogOut,
@@ -21,8 +21,8 @@ import { supabase } from '@/lib/supabaseClient';
 const NAV_ITEMS = [
   { href: '/admin', label: 'Calendar', icon: CalendarDays, exact: true },
   { href: '/admin/patients', label: 'Patients', icon: Users },
+  { href: '/admin/appointments', label: 'Appointments', icon: ClipboardList },
   { href: '/admin/patients/new', label: 'Add patient', icon: UserPlus },
-  { href: '/admin/gallery', label: 'Gallery', icon: Images },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -34,7 +34,7 @@ function isActive(pathname, item) {
 const MOBILE_NAV_ITEMS = [
   { href: '/admin', label: 'Calendar', icon: CalendarDays, exact: true },
   { href: '/admin/patients', label: 'Patients', icon: Users },
-  { href: '/admin/gallery', label: 'Gallery', icon: Images },
+  { href: '/admin/appointments', label: 'Appointments', icon: ClipboardList },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -120,12 +120,12 @@ export default function AdminSidebar({ onAddPatient }) {
       </div>
     </aside>
 
-      {/* Mobile Bottom Navigation Bar */}
+      {/* Mobile Floating Bottom Navigation Dock */}
       <nav
         aria-label="Admin navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#3D1F5C] text-[#FBF7F5] border-t border-white/10 shadow-lg pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none"
       >
-        <div className="grid grid-cols-4 h-16">
+        <div className="pointer-events-auto grid grid-cols-4 rounded-2xl bg-[#3D1F5C]/95 backdrop-blur-lg text-[#FBF7F5] border border-white/15 shadow-[0_12px_32px_rgba(45,22,69,0.34)] px-1.5 py-2">
           {MOBILE_NAV_ITEMS.map((item) => {
             const active = isActive(pathname, item);
             const Icon = item.icon;
@@ -134,12 +134,21 @@ export default function AdminSidebar({ onAddPatient }) {
                 key={item.href}
                 href={item.href}
                 className={[
-                  'flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors',
-                  active ? 'text-[#F0507B]' : 'text-[#FBF7F5]/75 hover:text-white',
+                  'flex flex-col items-center justify-center gap-1 text-[10.5px] leading-tight font-medium transition-all duration-200 px-1 py-1 rounded-xl',
+                  active ? 'text-white' : 'text-[#FBF7F5]/65 hover:text-white',
                 ].join(' ')}
               >
-                <Icon className="w-5 h-5" strokeWidth={active ? 2.2 : 1.75} />
-                <span>{item.label}</span>
+                <span
+                  className={[
+                    'flex items-center justify-center w-10 h-7 rounded-full transition-all duration-200',
+                    active ? 'bg-[#F0507B] text-white shadow-sm shadow-[#F0507B]/50' : '',
+                  ].join(' ')}
+                >
+                  <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.2 : 1.75} />
+                </span>
+                <span className={`truncate max-w-full ${active ? 'font-semibold' : ''}`}>
+                  {item.label}
+                </span>
               </Link>
             );
           })}

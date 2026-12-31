@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Settings, Save, CheckCircle2, ShieldCheck, Mail, Building, Key } from 'lucide-react';
+import { Save, CheckCircle2, ShieldCheck, Building, Key, LogOut } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
 import PushNotificationCard from '@/components/admin/PushNotificationCard.jsx';
 
@@ -80,36 +80,51 @@ export default function AdminSettingsPage() {
     }
   };
 
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    router.push('/admin/login');
+  };
+
   if (checkingAuth) {
     return <p className="text-center py-20 text-gray-500">Checking session…</p>;
   }
 
   return (
-    <div className="max-w-4xl mx-auto py-4 space-y-6">
+    <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-serif font-bold text-[#3D1F5C] flex items-center gap-2">
-          <Settings className="w-6 h-6 text-[#F0507B]" />
-          Clinic & Admin Settings
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F0507B]">
+          Zing Dentistry · Preferences
+        </p>
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D1F5C] mt-0.5 flex items-center gap-2">
+          Settings
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Manage clinic information, contact details, and account security
+        <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+          Manage push alerts, clinic information, and account security
         </p>
       </div>
 
       {/* Account Banner */}
-      <div className="bg-white rounded-2xl p-6 shadow-sm border border-pink-100 flex items-center justify-between flex-wrap gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-full bg-purple-100 text-[#3D1F5C] flex items-center justify-center font-bold text-lg">
+      <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#3D1F5C]/8 flex items-center justify-between flex-wrap gap-4">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#3D1F5C] to-[#6B3B96] text-white flex items-center justify-center font-bold text-lg shrink-0">
             {userEmail.charAt(0).toUpperCase()}
           </div>
-          <div>
-            <p className="font-semibold text-[#3D1F5C]">{userEmail}</p>
+          <div className="min-w-0">
+            <p className="font-bold text-[#3D1F5C] truncate">{userEmail}</p>
             <p className="text-xs text-emerald-600 flex items-center gap-1 font-medium mt-0.5">
               <ShieldCheck className="w-3.5 h-3.5" /> Authenticated Administrator
             </p>
           </div>
         </div>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 hover:text-red-600 bg-gray-100 hover:bg-red-50 px-4 py-2 rounded-xl transition-colors"
+        >
+          <LogOut className="w-3.5 h-3.5" />
+          Log out
+        </button>
       </div>
 
       {/* Appointment Push Notification Settings */}
@@ -118,7 +133,7 @@ export default function AdminSettingsPage() {
       {/* Clinic Details Form */}
       <form
         onSubmit={handleConfigSave}
-        className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 md:p-8 space-y-6"
+        className="bg-white rounded-3xl shadow-sm border border-[#3D1F5C]/8 p-5 sm:p-7 space-y-6"
       >
         <div className="flex items-center gap-2 border-b border-pink-50 pb-3">
           <Building className="w-5 h-5 text-[#F0507B]" />
@@ -227,7 +242,7 @@ export default function AdminSettingsPage() {
       {/* Security Form */}
       <form
         onSubmit={handlePasswordUpdate}
-        className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 md:p-8 space-y-6"
+        className="bg-white rounded-3xl shadow-sm border border-[#3D1F5C]/8 p-5 sm:p-7 space-y-6"
       >
         <div className="flex items-center gap-2 border-b border-pink-50 pb-3">
           <Key className="w-5 h-5 text-[#F0507B]" />

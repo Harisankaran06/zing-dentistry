@@ -1,33 +1,37 @@
-﻿'use client';
+'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import Link from 'next/link';
+import {
+  X,
+  Phone,
+  Clock,
+  ChevronRight,
+  ClipboardList,
+  Users,
+  CalendarCheck2,
+  CheckCircle2,
+  Circle,
+  FileBarChart2,
+  Sparkles,
+} from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
 import MonthlyReportButton from '@/components/MonthlyReportButton';
 
-const statusColor = {
-  pending: 'text-yellow-600',
-  confirmed: 'text-blue-600',
-  completed: 'text-green-600',
-  cancelled: 'text-red-500',
-};
-
-// Chip styling for the calendar grid — brand-toned instead of semantic red/green.
 const chipStyle = {
-  pending: 'bg-amber-50 text-amber-700 border border-amber-200',
-  confirmed: 'bg-[#F0507B]/10 text-[#F0507B] border border-[#F0507B]/30',
-  completed: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-  cancelled: 'bg-gray-100 text-gray-400 border border-gray-200 line-through',
+  pending: 'bg-amber-50 text-amber-700 border border-amber-200/80',
+  confirmed: 'bg-[#F0507B]/10 text-[#E03F6A] border border-[#F0507B]/25',
+  completed: 'bg-emerald-50 text-emerald-700 border border-emerald-200/80',
+  cancelled: 'bg-gray-100 text-gray-500 border border-gray-200 line-through',
 };
 
-const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MONTH_LABELS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
+const accentBar = {
+  pending: 'bg-amber-400',
+  confirmed: 'bg-[#F0507B]',
+  completed: 'bg-emerald-500',
+  cancelled: 'bg-gray-300',
+};
 
-// Formats a Date using its LOCAL year/month/day (no UTC conversion,
-// so no off-by-one-day bug in timezones ahead of UTC like IST).
 const formatLocalDate = (d) => {
   const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -35,45 +39,13 @@ const formatLocalDate = (d) => {
   return `${year}-${month}-${day}`;
 };
 
-const getTodayStr = () => {
-  return formatLocalDate(new Date());
-};
+const getTodayStr = () => formatLocalDate(new Date());
 
-const getMonthRange = () => {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), now.getMonth(), 1);
-  const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-  return {
-    start: formatLocalDate(start),
-    end: formatLocalDate(end),
-  };
-};
-
-// Sunday-start of the week containing `date`.
-const getWeekStart = (date) => {
-  const d = new Date(date);
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() - d.getDay());
-  return d;
-};
-
-// Builds a fixed 6-row (42-day) month grid, Sunday-start, like a standard
-// calendar UI — including the trailing/leading days from adjacent months.
-const getMonthGridWeeks = (year, month) => {
-  const firstOfMonth = new Date(year, month, 1);
-  const gridStart = getWeekStart(firstOfMonth);
-
-  const weeks = [];
-  let cursor = new Date(gridStart);
-  for (let w = 0; w < 6; w++) {
-    const week = [];
-    for (let d = 0; d < 7; d++) {
-      week.push(new Date(cursor));
-      cursor.setDate(cursor.getDate() + 1);
-    }
-    weeks.push(week);
-  }
-  return weeks;
+const getGreeting = () => {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
 };
 
 export default function AdminPage() {
@@ -81,16 +53,6 @@ export default function AdminPage() {
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const [stats, setStats] = useState({
-    todaysAppointments: 0,
-    totalPatients: 0,
-    treatmentsThisMonth: 0,
-    monthlyRevenue: 0,
-  });
-  const [statsLoading, setStatsLoading] = useState(true);
-
-  const [monthOffset, setMonthOffset] = useState(0);
   const [selectedAppointment, setSelectedAppointment] = useState(null);
 
   const router = useRouter();
@@ -105,8 +67,8 @@ export default function AdminPage() {
       setCheckingAuth(false);
     });
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) router.push('/admin/login');
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (!nextSession) router.push('/admin/login');
     });
 
     return () => listener?.subscription?.unsubscribe();
@@ -115,7 +77,6 @@ export default function AdminPage() {
   useEffect(() => {
     if (session) {
       fetchAppointments();
-      fetchStats();
     }
   }, [session]);
 
@@ -129,51 +90,6 @@ export default function AdminPage() {
     setLoading(false);
   };
 
-  const fetchStats = async () => {
-    setStatsLoading(true);
-    const todayStr = getTodayStr();
-    const { start: monthStart, end: monthEnd } = getMonthRange();
-
-    const [
-      { count: todaysAppointments },
-      { count: totalPatients },
-      { count: treatmentsThisMonth },
-      { data: revenueRows },
-    ] = await Promise.all([
-      supabase
-        .from('appointments')
-        .select('*', { count: 'exact', head: true })
-        .eq('preferred_date', todayStr),
-      supabase.from('patients').select('*', { count: 'exact', head: true }),
-      supabase
-        .from('visits')
-        .select('*', { count: 'exact', head: true })
-        .gte('visit_date', monthStart)
-        .lte('visit_date', monthEnd),
-      supabase
-        .from('visits')
-        .select('amount_paid')
-        .gte('visit_date', monthStart)
-        .lte('visit_date', monthEnd),
-    ]);
-
-    const monthlyRevenue = (revenueRows || []).reduce(
-      (sum, row) => sum + (Number(row.amount_paid) || 0),
-      0
-    );
-
-    setStats({
-      todaysAppointments: todaysAppointments || 0,
-      totalPatients: totalPatients || 0,
-      treatmentsThisMonth: treatmentsThisMonth || 0,
-      monthlyRevenue,
-    });
-    setStatsLoading(false);
-  };
-
-  // Finds a matching patient by mobile number, or creates a new one,
-  // then links the appointment to that patient via patient_id.
-  // Also keeps the patient's appointment_date in sync with this appointment.
   const ensurePatientForAppointment = async (appointment) => {
     if (appointment.patient_id) {
       const { error: updateError } = await supabase
@@ -181,9 +97,7 @@ export default function AdminPage() {
         .update({ appointment_date: appointment.preferred_date })
         .eq('id', appointment.patient_id);
 
-      if (updateError) {
-        console.error(updateError);
-      }
+      if (updateError) console.error(updateError);
       return;
     }
 
@@ -198,8 +112,8 @@ export default function AdminPage() {
       return;
     }
 
-    let patientId = existingMatches && existingMatches.length > 0 ? existingMatches[0].id : null;
-    let createdNew = false;
+    let patientId =
+      existingMatches && existingMatches.length > 0 ? existingMatches[0].id : null;
 
     if (!patientId) {
       const { data: newPatient, error: insertError } = await supabase
@@ -217,16 +131,13 @@ export default function AdminPage() {
         return;
       }
       patientId = newPatient.id;
-      createdNew = true;
     } else {
       const { error: updateError } = await supabase
         .from('patients')
         .update({ appointment_date: appointment.preferred_date })
         .eq('id', patientId);
 
-      if (updateError) {
-        console.error(updateError);
-      }
+      if (updateError) console.error(updateError);
     }
 
     const { error: linkError } = await supabase
@@ -242,10 +153,6 @@ export default function AdminPage() {
     setAppointments((prev) =>
       prev.map((a) => (a.id === appointment.id ? { ...a, patient_id: patientId } : a))
     );
-
-    if (createdNew) {
-      setStats((prev) => ({ ...prev, totalPatients: prev.totalPatients + 1 }));
-    }
   };
 
   const updateStatus = async (id, status) => {
@@ -263,334 +170,378 @@ export default function AdminPage() {
   };
 
   if (checkingAuth) {
-    return <p className="text-center py-20 text-gray-500">Checking session…</p>;
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <p className="text-sm text-[#3D1F5C]/60 font-medium">Loading dashboard…</p>
+      </div>
+    );
   }
 
-  const statCards = [
+  const todayStr = getTodayStr();
+  const formattedToday = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+
+  const pendingRequestsCount = appointments.filter((a) => a.status === 'pending').length;
+
+  // Today's Schedule only includes appointments confirmed on the Appointments page (or already completed today).
+  const todaysAppointmentsList = appointments
+    .filter(
+      (a) =>
+        a.preferred_date === todayStr &&
+        (a.status === 'confirmed' || a.status === 'completed')
+    )
+    .sort((a, b) => (a.time_slot || '').localeCompare(b.time_slot || ''));
+
+  const totalToday = todaysAppointmentsList.length;
+  const doneToday = todaysAppointmentsList.filter((a) => a.status === 'completed').length;
+  const pendingToday = totalToday - doneToday;
+
+  const todaysCounts = [
     {
-      label: "Today's Appointments",
-      value: stats.todaysAppointments,
-      bg: 'bg-blue-50',
-      text: 'text-blue-600',
-      icon: '📅',
+      label: 'Total',
+      value: totalToday,
+      bg: 'bg-[#F6F2F9]',
+      text: 'text-[#3D1F5C]',
+      border: 'border-[#3D1F5C]/10',
     },
     {
-      label: 'Total Patients',
-      value: stats.totalPatients,
-      bg: 'bg-green-50',
-      text: 'text-green-600',
-      icon: '👥',
+      label: 'Pending',
+      value: pendingToday,
+      bg: 'bg-amber-50/80',
+      text: 'text-amber-700',
+      border: 'border-amber-200/70',
     },
     {
-      label: 'Treatments This Month',
-      value: stats.treatmentsThisMonth,
-      bg: 'bg-purple-50',
-      text: 'text-purple-600',
-      icon: '🦷',
-    },
-    {
-      label: 'Monthly Revenue',
-      value: `₹${stats.monthlyRevenue.toLocaleString('en-IN')}`,
-      bg: 'bg-orange-50',
-      text: 'text-orange-600',
-      icon: '₹',
+      label: 'Done',
+      value: doneToday,
+      bg: 'bg-emerald-50/80',
+      text: 'text-emerald-700',
+      border: 'border-emerald-200/70',
     },
   ];
 
-  // ---- Month calendar data ----
-  const todayStr = getTodayStr();
-  const today = new Date();
-  const baseMonthDate = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
-  const gridWeeks = getMonthGridWeeks(baseMonthDate.getFullYear(), baseMonthDate.getMonth());
-
-  const monthDays = gridWeeks.flat().map((date) => {
-    const dateStr = formatLocalDate(date);
-    return {
-      date,
-      dateStr,
-      dayNumber: date.getDate(),
-      isToday: dateStr === todayStr,
-      inCurrentMonth: date.getMonth() === baseMonthDate.getMonth(),
-      items: appointments
-        .filter((a) => a.preferred_date === dateStr)
-        .sort((a, b) => (a.time_slot || '').localeCompare(b.time_slot || '')),
-    };
-  });
-
-  // ---- Today's schedule panel data ----
-  const todaysAppointmentsList = appointments
-    .filter((a) => a.preferred_date === todayStr)
-    .sort((a, b) => (a.time_slot || '').localeCompare(b.time_slot || ''));
-
-  const todaysCounts = {
-    total: todaysAppointmentsList.length,
-    pending: todaysAppointmentsList.filter((a) => a.status === 'pending').length,
-    confirmed: todaysAppointmentsList.filter((a) => a.status === 'confirmed').length,
-    completed: todaysAppointmentsList.filter((a) => a.status === 'completed').length,
-  };
-
   return (
-    <div>
-      <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center mb-6 flex-wrap gap-3">
-          <h1 className="text-2xl font-serif text-[#3D1F5C]">Admin dashboard</h1>
-          <MonthlyReportButton />
+    <div className="max-w-5xl mx-auto space-y-6">
+      {/* Signature Hero Banner */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#3D1F5C] via-[#4B2670] to-[#291340] p-6 sm:p-8 text-white shadow-[0_18px_40px_rgba(61,31,92,0.22)]">
+        <div className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-[#F0507B]/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-12 w-56 h-56 rounded-full bg-purple-400/20 blur-3xl" />
+
+        <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase text-pink-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
+              <Sparkles className="w-3 h-3 text-[#F0507B]" />
+              {formattedToday}
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight pt-1">
+              {getGreeting()}, Dr. Vidya
+            </h1>
+            <p className="text-xs sm:text-sm text-purple-100/80">
+              Zing Dentistry · Anna Nagar East, Chennai
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[92px]">
+              <p className="text-xl font-bold tabular-nums leading-none">{totalToday}</p>
+              <p className="text-[10px] uppercase tracking-wider text-purple-200 mt-1">
+                Today
+              </p>
+            </div>
+            <Link
+              href="/admin/appointments"
+              className="bg-[#F0507B] hover:bg-[#e13f68] transition-colors rounded-2xl px-4 py-2.5 text-center min-w-[92px] shadow-md shadow-[#F0507B]/30"
+            >
+              <p className="text-xl font-bold tabular-nums leading-none">
+                {pendingRequestsCount}
+              </p>
+              <p className="text-[10px] uppercase tracking-wider text-pink-50 mt-1">
+                Requests
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Navigation Shortcuts */}
+      <div className="grid grid-cols-2 gap-3.5 sm:gap-5">
+        <Link
+          href="/admin/appointments"
+          className="group bg-white rounded-2xl p-4 sm:p-5 border border-[#3D1F5C]/8 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#F0507B]/10 text-[#F0507B] flex items-center justify-center shrink-0">
+              <ClipboardList className="w-5 h-5" strokeWidth={2} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-[#3D1F5C] truncate">Requests</p>
+              <p className="text-[11px] text-gray-500 truncate">
+                {pendingRequestsCount > 0
+                  ? `${pendingRequestsCount} waiting review`
+                  : 'All caught up'}
+              </p>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-[#F0507B] group-hover:translate-x-0.5 transition-all shrink-0" />
+        </Link>
+
+        <Link
+          href="/admin/patients"
+          className="group bg-white rounded-2xl p-4 sm:p-5 border border-[#3D1F5C]/8 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-purple-100/80 text-[#3D1F5C] flex items-center justify-center shrink-0">
+              <Users className="w-5 h-5" strokeWidth={2} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-[#3D1F5C] truncate">Patients</p>
+              <p className="text-[11px] text-gray-500 truncate">View records</p>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-[#3D1F5C] group-hover:translate-x-0.5 transition-all shrink-0" />
+        </Link>
+      </div>
+
+      {/* Today's Schedule */}
+      <section className="bg-white rounded-3xl shadow-[0_6px_24px_rgba(61,31,92,0.06)] border border-[#3D1F5C]/8 p-5 sm:p-7 space-y-5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-[#F6F2F9] text-[#3D1F5C] flex items-center justify-center">
+              <CalendarCheck2 className="w-4.5 h-4.5" strokeWidth={2} />
+            </div>
+            <div>
+              <h2 className="text-lg font-serif font-bold text-[#3D1F5C] leading-tight">
+                Today&apos;s Schedule
+              </h2>
+              <p className="text-[11px] text-gray-500">Tap any booking to update status</p>
+            </div>
+          </div>
+          <Link
+            href="/admin/appointments"
+            className="text-xs font-bold text-[#F0507B] hover:text-[#e13f68] whitespace-nowrap"
+          >
+            All requests →
+          </Link>
         </div>
 
-        {/* Stat cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-          {statCards.map((card) => (
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+          {todaysCounts.map((c) => (
             <div
-              key={card.label}
-              className="bg-white rounded-2xl shadow-sm border border-pink-100 p-5"
+              key={c.label}
+              className={`${c.bg} ${c.border} border rounded-2xl py-3 px-2 text-center`}
             >
-              <div
-                className={`w-10 h-10 rounded-xl ${card.bg} ${card.text} flex items-center justify-center text-lg mb-3`}
-              >
-                {card.icon}
-              </div>
-              <p className="text-sm text-gray-500 mb-1">{card.label}</p>
-              <p className="text-xl font-bold text-[#3D1F5C]">
-                {statsLoading ? '—' : card.value}
+              <p className={`text-xl font-bold tabular-nums leading-none ${c.text}`}>
+                {c.value}
               </p>
+              <p className="text-[11px] font-medium text-gray-500 mt-1.5">{c.label}</p>
             </div>
           ))}
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-6 mb-6">
-          {/* Month calendar */}
-          <div className="flex-1 min-w-0 bg-white rounded-2xl shadow-sm border border-pink-100 p-6">
-            <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-              <h2 className="text-lg font-semibold text-[#3D1F5C]">
-                {MONTH_LABELS[baseMonthDate.getMonth()]} {baseMonthDate.getFullYear()}
-              </h2>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setMonthOffset((m) => m - 1)}
-                  className="p-1.5 rounded-full border border-pink-100 text-[#3D1F5C] hover:bg-pink-50"
-                  aria-label="Previous month"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setMonthOffset(0)}
-                  className="px-3 py-1.5 rounded-full border border-pink-100 text-sm text-[#3D1F5C] hover:bg-pink-50"
-                >
-                  Today
-                </button>
-                <button
-                  onClick={() => setMonthOffset((m) => m + 1)}
-                  className="p-1.5 rounded-full border border-pink-100 text-[#3D1F5C] hover:bg-pink-50"
-                  aria-label="Next month"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-7 gap-1 mb-1">
-              {DAY_LABELS.map((label) => (
+        {loading ? (
+          <div className="py-8 text-center text-sm text-gray-400">Loading today&apos;s schedule…</div>
+        ) : todaysAppointmentsList.length === 0 ? (
+          <div className="py-10 px-4 text-center rounded-2xl bg-[#FAF8FC] border border-dashed border-[#3D1F5C]/15">
+            <CalendarCheck2 className="w-9 h-9 text-[#3D1F5C]/25 mx-auto mb-2.5" />
+            <p className="text-sm font-semibold text-[#3D1F5C]">
+              No confirmed appointments for today
+            </p>
+            <p className="text-xs text-gray-500 mt-1">
+              Confirm bookings on the Appointments page to add them here.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {todaysAppointmentsList.map((a) => {
+              const isDone = a.status === 'completed';
+              return (
                 <div
-                  key={label}
-                  className="text-center text-[11px] font-medium text-[#3D1F5C]/50 py-1"
+                  key={a.id}
+                  onClick={() => setSelectedAppointment(a)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') setSelectedAppointment(a);
+                  }}
+                  className={`relative overflow-hidden flex items-center justify-between gap-3 rounded-2xl border p-4 pl-5 transition-all cursor-pointer ${
+                    isDone
+                      ? 'border-emerald-200/70 bg-emerald-50/40'
+                      : 'border-[#3D1F5C]/8 bg-[#FCFAFD] hover:bg-white hover:shadow-md hover:border-[#F0507B]/30'
+                  }`}
                 >
-                  {label}
-                </div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-7 gap-1">
-              {monthDays.map((day) => (
-                <div
-                  key={day.dateStr}
-                  className={`min-h-[92px] rounded-lg p-1.5 border ${
-                    day.isToday
-                      ? 'border-[#F0507B] bg-[#F0507B]/5'
-                      : 'border-pink-50 bg-[#FBF7F5]/40'
-                  } ${!day.inCurrentMonth ? 'opacity-40' : ''}`}
-                >
-                  <p
-                    className={`text-xs mb-1 ${
-                      day.isToday ? 'font-semibold text-[#F0507B]' : 'text-[#3D1F5C]/70'
+                  <span
+                    className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full ${
+                      accentBar[a.status] || 'bg-gray-300'
                     }`}
-                  >
-                    {day.dayNumber}
-                  </p>
-                  <div className="space-y-1 max-h-[64px] overflow-y-auto">
-                    {day.items.map((a) => (
-                      <button
-                        key={a.id}
-                        onClick={() => setSelectedAppointment(a)}
-                        className={`w-full text-left text-[10px] leading-tight rounded px-1.5 py-1 truncate ${
-                          chipStyle[a.status] || 'bg-gray-50 text-gray-600 border border-gray-200'
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <p
+                        className={`text-sm font-bold truncate ${
+                          isDone ? 'text-gray-500 line-through' : 'text-[#3D1F5C]'
                         }`}
-                        title={`${a.name} · ${a.time_slot}`}
                       >
                         {a.name}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Today's schedule panel */}
-          <aside className="w-full lg:w-80 shrink-0 bg-white rounded-2xl shadow-sm border border-pink-100 p-6">
-            <h2 className="text-lg font-semibold text-[#3D1F5C] mb-4">Today&apos;s Schedule</h2>
-
-            <div className="grid grid-cols-4 gap-2 mb-5">
-              {[
-                { label: 'Today', value: todaysCounts.total },
-                { label: 'Pending', value: todaysCounts.pending },
-                { label: 'Confirmed', value: todaysCounts.confirmed },
-                { label: 'Done', value: todaysCounts.completed },
-              ].map((c) => (
-                <div
-                  key={c.label}
-                  className="text-center bg-[#FBF7F5] rounded-lg py-2 px-1 border border-pink-50"
-                >
-                  <p className="text-base font-bold text-[#3D1F5C]">{c.value}</p>
-                  <p className="text-[10px] text-gray-500">{c.label}</p>
-                </div>
-              ))}
-            </div>
-
-            {todaysAppointmentsList.length === 0 ? (
-              <p className="text-sm text-gray-400">No appointments today.</p>
-            ) : (
-              <div className="space-y-3">
-                {todaysAppointmentsList.map((a) => (
-                  <button
-                    key={a.id}
-                    onClick={() => setSelectedAppointment(a)}
-                    className="w-full text-left border-b border-pink-50 pb-3 last:border-0 last:pb-0"
-                  >
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium text-[#3D1F5C]">{a.name}</p>
+                      </p>
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full ${
+                        className={`capitalize text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                           chipStyle[a.status] || 'bg-gray-50 text-gray-600 border border-gray-200'
                         }`}
                       >
-                        {a.status}
+                        {isDone ? 'Done' : 'Pending'}
                       </span>
                     </div>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      {a.time_slot} · {a.reason || 'Visit reason not specified'}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            )}
-          </aside>
+                    <div className="flex items-center gap-2 text-xs text-gray-500 mt-1 flex-wrap">
+                      <span className="inline-flex items-center gap-1 font-medium text-[#3D1F5C]/75">
+                        <Clock className="w-3 h-3 text-[#F0507B]" />
+                        {a.time_slot}
+                      </span>
+                      <span className="text-gray-300">•</span>
+                      <span className="truncate">{a.reason || 'General consultation'}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        updateStatus(a.id, isDone ? 'confirmed' : 'completed');
+                      }}
+                      aria-label={isDone ? `Mark ${a.name} not completed` : `Mark ${a.name} completed`}
+                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
+                        isDone
+                          ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
+                          : 'bg-white text-[#3D1F5C] border-[#3D1F5C]/15 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700'
+                      }`}
+                    >
+                      {isDone ? (
+                        <>
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>Done</span>
+                        </>
+                      ) : (
+                        <>
+                          <Circle className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>Done</span>
+                        </>
+                      )}
+                    </button>
+
+                    <a
+                      href={`tel:${a.mobile_no}`}
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`Call ${a.name}`}
+                      className="w-9 h-9 rounded-full bg-white border border-[#3D1F5C]/10 text-[#F0507B] hover:bg-[#F0507B] hover:text-white flex items-center justify-center shrink-0 transition-colors"
+                    >
+                      <Phone className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* Monthly Report Export Card */}
+      <section className="bg-white rounded-3xl shadow-[0_6px_24px_rgba(61,31,92,0.05)] border border-[#3D1F5C]/8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-[#3D1F5C]/8 text-[#3D1F5C] flex items-center justify-center shrink-0">
+            <FileBarChart2 className="w-5 h-5" strokeWidth={2} />
+          </div>
+          <div>
+            <h2 className="text-sm sm:text-base font-bold text-[#3D1F5C]">
+              Monthly Clinic Report
+            </h2>
+            <p className="text-xs text-gray-500">
+              Export treatments and payments summary as PDF
+            </p>
+          </div>
         </div>
+        <MonthlyReportButton />
+      </section>
 
-        {/* Full request list */}
-        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 overflow-x-auto">
-          <h2 className="text-lg font-semibold text-[#3D1F5C] mb-4">Appointment requests</h2>
-
-          {loading ? (
-            <p className="text-gray-500 text-sm">Loading…</p>
-          ) : appointments.length === 0 ? (
-            <p className="text-gray-500 text-sm">No appointment requests yet.</p>
-          ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-gray-500 border-b border-pink-100">
-                  <th className="py-2 pr-4">Name</th>
-                  <th className="py-2 pr-4">Mobile</th>
-                  <th className="py-2 pr-4">Date / slot</th>
-                  <th className="py-2 pr-4">Reason</th>
-                  <th className="py-2 pr-4">Existing?</th>
-                  <th className="py-2 pr-4">Status</th>
-                  <th className="py-2 pr-4">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {appointments.map((a) => (
-                  <tr key={a.id} className="border-b border-pink-50">
-                    <td className="py-3 pr-4 font-medium text-[#3D1F5C]">{a.name}</td>
-                    <td className="py-3 pr-4">{a.mobile_no}</td>
-                    <td className="py-3 pr-4">
-                      {a.preferred_date} · {a.time_slot}
-                    </td>
-                    <td className="py-3 pr-4">{a.reason}</td>
-                    <td className="py-3 pr-4">{a.is_existing_patient ? 'Yes' : 'No'}</td>
-                    <td className={`py-3 pr-4 capitalize ${statusColor[a.status] || ''}`}>
-                      {a.status}
-                    </td>
-                    <td className="py-3 pr-4">
-                      <select
-                        value={a.status}
-                        onChange={(e) => updateStatus(a.id, e.target.value)}
-                        className="border border-gray-200 rounded-lg px-2 py-1 text-sm"
-                      >
-                        <option value="pending">Pending</option>
-                        <option value="confirmed">Confirmed</option>
-                        <option value="completed">Completed</option>
-                        <option value="cancelled">Cancelled</option>
-                      </select>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
-      </div>
-
-      {/* Appointment detail popover, à la Practo's calendar click-through */}
+      {/* Appointment Detail Bottom Sheet (mobile) / Modal (desktop) */}
       {selectedAppointment && (
         <div
-          className="fixed inset-0 z-30 flex items-center justify-center bg-[#3D1F5C]/30 p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#2B1542]/45 backdrop-blur-[2px] p-0 sm:p-4"
           onClick={() => setSelectedAppointment(null)}
         >
           <div
-            className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 relative"
+            className="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl w-full sm:max-w-sm p-6 relative space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="sm:hidden w-10 h-1 rounded-full bg-gray-200 mx-auto -mt-2 mb-2" />
             <button
               onClick={() => setSelectedAppointment(null)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 flex items-center justify-center"
               aria-label="Close"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <p className="font-serif text-lg text-[#3D1F5C]">{selectedAppointment.name}</p>
-            <p className="text-sm text-gray-500 mb-4">{selectedAppointment.mobile_no}</p>
+            <div>
+              <span
+                className={`inline-block capitalize text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full mb-2 ${
+                  chipStyle[selectedAppointment.status] ||
+                  'bg-gray-100 text-gray-600 border border-gray-200'
+                }`}
+              >
+                {selectedAppointment.status}
+              </span>
+              <p className="font-serif text-xl font-bold text-[#3D1F5C]">
+                {selectedAppointment.name}
+              </p>
+              <a
+                href={`tel:${selectedAppointment.mobile_no}`}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F0507B] mt-1"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                {selectedAppointment.mobile_no}
+              </a>
+            </div>
 
-            <dl className="space-y-2 text-sm mb-4">
-              <div className="flex justify-between">
-                <dt className="text-gray-500">Date / slot</dt>
-                <dd className="text-[#3D1F5C]">
+            <dl className="space-y-2.5 text-sm bg-[#FAF8FC] border border-[#3D1F5C]/8 rounded-2xl p-4">
+              <div className="flex justify-between gap-2">
+                <dt className="text-gray-500">Date &amp; Slot</dt>
+                <dd className="text-[#3D1F5C] font-medium text-right">
                   {selectedAppointment.preferred_date} · {selectedAppointment.time_slot}
                 </dd>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <dt className="text-gray-500">Reason</dt>
-                <dd className="text-[#3D1F5C]">{selectedAppointment.reason}</dd>
+                <dd className="text-[#3D1F5C] font-medium text-right">
+                  {selectedAppointment.reason || '—'}
+                </dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-gray-500">Existing patient?</dt>
-                <dd className="text-[#3D1F5C]">
+              <div className="flex justify-between gap-2">
+                <dt className="text-gray-500">Existing patient</dt>
+                <dd className="text-[#3D1F5C] font-medium">
                   {selectedAppointment.is_existing_patient ? 'Yes' : 'No'}
                 </dd>
               </div>
             </dl>
 
-            <label className="block text-xs text-gray-500 mb-1">Status</label>
-            <select
-              value={selectedAppointment.status}
-              onChange={(e) => updateStatus(selectedAppointment.id, e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm"
-            >
-              <option value="pending">Pending</option>
-              <option value="confirmed">Confirmed</option>
-              <option value="completed">Completed</option>
-              <option value="cancelled">Cancelled</option>
-            </select>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                Update Status
+              </label>
+              <select
+                value={selectedAppointment.status}
+                onChange={(e) => updateStatus(selectedAppointment.id, e.target.value)}
+                className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm font-medium bg-white text-[#3D1F5C] focus:outline-none focus:ring-2 focus:ring-[#F0507B]/40"
+              >
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
           </div>
         </div>
       )}

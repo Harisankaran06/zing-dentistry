@@ -221,7 +221,7 @@ export default function PushNotificationCard() {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 md:p-8 space-y-5">
+    <div className="bg-white rounded-3xl shadow-sm border border-[#3D1F5C]/8 p-5 sm:p-7 space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3 border-b border-pink-50 pb-3">
         <div className="flex items-center gap-2">
           <Bell className="w-5 h-5 text-[#F0507B]" />

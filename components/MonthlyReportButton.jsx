@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import { useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import { generateMonthlyReport } from '@/lib/generateMonthlyReport';
@@ -64,33 +64,37 @@ export default function MonthlyReportButton() {
   };
 
   return (
-    <div className="flex items-center gap-1 bg-white border border-pink-200 rounded-full pl-2 pr-1 py-1">
-      <select
-        value={month}
-        onChange={(e) => setMonth(Number(e.target.value))}
-        className="text-sm text-purple-800 bg-transparent focus:outline-none pr-1"
-      >
-        {MONTHS.map((m, i) => (
-          <option key={m} value={i + 1}>
-            {m}
-          </option>
-        ))}
-      </select>
-      <select
-        value={year}
-        onChange={(e) => setYear(Number(e.target.value))}
-        className="text-sm text-purple-800 bg-transparent focus:outline-none pr-2 border-l border-pink-100 pl-2"
-      >
-        {[year - 1, year, year + 1].map((y) => (
-          <option key={y} value={y}>
-            {y}
-          </option>
-        ))}
-      </select>
+    <div className="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#3D1F5C]/10 shadow-sm rounded-2xl p-1.5 w-full sm:w-auto">
+      <div className="flex items-center flex-1 sm:flex-initial">
+        <select
+          value={month}
+          onChange={(e) => setMonth(Number(e.target.value))}
+          aria-label="Report month"
+          className="text-xs sm:text-sm font-medium text-[#3D1F5C] bg-transparent focus:outline-none px-2.5 py-1.5 cursor-pointer"
+        >
+          {MONTHS.map((m, i) => (
+            <option key={m} value={i + 1}>
+              {m}
+            </option>
+          ))}
+        </select>
+        <select
+          value={year}
+          onChange={(e) => setYear(Number(e.target.value))}
+          aria-label="Report year"
+          className="text-xs sm:text-sm font-medium text-[#3D1F5C] bg-transparent focus:outline-none px-2.5 py-1.5 border-l border-[#3D1F5C]/10 cursor-pointer"
+        >
+          {[year - 1, year, year + 1].map((y) => (
+            <option key={y} value={y}>
+              {y}
+            </option>
+          ))}
+        </select>
+      </div>
       <button
         onClick={handleDownload}
         disabled={loading}
-        className="bg-purple-700 hover:bg-purple-800 text-white px-4 py-1.5 rounded-full text-sm font-semibold disabled:opacity-50 whitespace-nowrap"
+        className="bg-[#3D1F5C] hover:bg-[#2b1642] text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold disabled:opacity-50 whitespace-nowrap transition-colors shadow-sm"
       >
         {loading ? 'Generating...' : 'Download Report'}
       </button>
