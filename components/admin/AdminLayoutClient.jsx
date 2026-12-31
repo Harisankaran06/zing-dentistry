@@ -22,7 +22,7 @@ export default function AdminLayoutClient({ children }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F6F2F9] bg-[radial-gradient(ellipse_at_top,_rgba(240,80,123,0.09),_transparent_50%)]">
+    <div className="flex min-h-screen bg-[#FCF9FC] bg-[radial-gradient(ellipse_at_top,_rgba(214,154,222,0.22),_transparent_50%)]">
       <AdminSidebar onAddPatient={() => setAddPatientOpen(true)} />
 
       <div className="flex-1 flex flex-col min-w-0">

@@ -14,9 +14,9 @@ import {
 import { supabase } from '@/lib/supabaseClient';
 
 // Brand tokens — keep in sync with tailwind.config.js
-// cream:  #FBF7F5
-// plum:   #3D1F5C
-// pink:   #F0507B
+// cream:  #FCF9FC
+// plum:   #311B40
+// pink:   #AA60C8
 
 const NAV_ITEMS = [
   { href: '/admin', label: 'Calendar', icon: CalendarDays, exact: true },
@@ -49,9 +49,9 @@ export default function AdminSidebar({ onAddPatient }) {
 
   return (
     <>
-      <aside className="hidden md:flex md:flex-col md:w-20 lg:w-56 shrink-0 bg-[#3D1F5C] text-[#FBF7F5] min-h-screen sticky top-0">
+      <aside className="hidden md:flex md:flex-col md:w-20 lg:w-56 shrink-0 bg-[#311B40] text-[#FCF9FC] min-h-screen sticky top-0">
       <div className="flex items-center gap-2 px-4 lg:px-5 h-16 border-b border-white/10">
-        <Stethoscope className="w-6 h-6 text-[#F0507B] shrink-0" strokeWidth={2} />
+        <Stethoscope className="w-6 h-6 text-[#AA60C8] shrink-0" strokeWidth={2} />
         <span className="hidden lg:block font-serif text-lg tracking-tight truncate">
           Dr. V&apos;s Zing
         </span>
@@ -71,11 +71,11 @@ export default function AdminSidebar({ onAddPatient }) {
                 onClick={onAddPatient}
                 className={[
                   'w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
-                  'justify-center lg:justify-start text-[#FBF7F5]/75 hover:bg-white/10 hover:text-[#FBF7F5]',
+                  'justify-center lg:justify-start text-[#FCF9FC]/75 hover:bg-white/10 hover:text-[#FCF9FC]',
                 ].join(' ')}
                 title={item.label}
               >
-                <Icon className="w-5 h-5 shrink-0 text-[#F0507B]" strokeWidth={2} />
+                <Icon className="w-5 h-5 shrink-0 text-[#AA60C8]" strokeWidth={2} />
                 <span className="hidden lg:block truncate">{item.label}</span>
               </button>
             );
@@ -89,8 +89,8 @@ export default function AdminSidebar({ onAddPatient }) {
                 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
                 'justify-center lg:justify-start',
                 active
-                  ? 'bg-[#F0507B] text-white font-medium'
-                  : 'text-[#FBF7F5]/75 hover:bg-white/10 hover:text-[#FBF7F5]',
+                  ? 'bg-[#AA60C8] text-white font-medium'
+                  : 'text-[#FCF9FC]/75 hover:bg-white/10 hover:text-[#FCF9FC]',
               ].join(' ')}
               title={item.label}
             >
@@ -106,8 +106,8 @@ export default function AdminSidebar({ onAddPatient }) {
           type="button"
           onClick={handleLogout}
           className="w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm
-                     justify-center lg:justify-start text-[#FBF7F5]/75
-                     hover:bg-white/10 hover:text-[#FBF7F5] transition-colors"
+                     justify-center lg:justify-start text-[#FCF9FC]/75
+                     hover:bg-white/10 hover:text-[#FCF9FC] transition-colors"
           title="Log out"
         >
           <LogOut className="w-5 h-5 shrink-0" strokeWidth={1.75} />
@@ -115,7 +115,7 @@ export default function AdminSidebar({ onAddPatient }) {
         </button>
       </div>
 
-      <div className="hidden lg:block px-5 py-3 border-t border-white/10 text-xs text-[#FBF7F5]/60">
+      <div className="hidden lg:block px-5 py-3 border-t border-white/10 text-xs text-[#FCF9FC]/60">
         Annanagar East, Chennai
       </div>
     </aside>
@@ -125,7 +125,7 @@ export default function AdminSidebar({ onAddPatient }) {
         aria-label="Admin navigation"
         className="md:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none"
       >
-        <div className="pointer-events-auto grid grid-cols-4 rounded-2xl bg-[#3D1F5C]/95 backdrop-blur-lg text-[#FBF7F5] border border-white/15 shadow-[0_12px_32px_rgba(45,22,69,0.34)] px-1.5 py-2">
+        <div className="pointer-events-auto grid grid-cols-4 rounded-2xl bg-[#311B40]/95 backdrop-blur-lg text-[#FCF9FC] border border-white/15 shadow-[0_12px_32px_rgba(49,27,64,0.34)] px-1.5 py-2">
           {MOBILE_NAV_ITEMS.map((item) => {
             const active = isActive(pathname, item);
             const Icon = item.icon;
@@ -135,13 +135,13 @@ export default function AdminSidebar({ onAddPatient }) {
                 href={item.href}
                 className={[
                   'flex flex-col items-center justify-center gap-1 text-[10.5px] leading-tight font-medium transition-all duration-200 px-1 py-1 rounded-xl',
-                  active ? 'text-white' : 'text-[#FBF7F5]/65 hover:text-white',
+                  active ? 'text-white' : 'text-[#FCF9FC]/65 hover:text-white',
                 ].join(' ')}
               >
                 <span
                   className={[
                     'flex items-center justify-center w-10 h-7 rounded-full transition-all duration-200',
-                    active ? 'bg-[#F0507B] text-white shadow-sm shadow-[#F0507B]/50' : '',
+                    active ? 'bg-[#AA60C8] text-white shadow-sm shadow-[#AA60C8]/50' : '',
                   ].join(' ')}
                 >
                   <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.2 : 1.75} />

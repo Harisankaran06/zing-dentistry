@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: 'Book a Dental Appointment in Anna Nagar East | Zing Dentistry Chennai',
     description:
-      'Schedule your dental visit with Dr. Vidya at Zing Dentistry, Anna Nagar East, Chennai. Mon–Sat: 10:00 AM – 8:00 PM. Call +91 98415 84996.',
+      'Schedule your dental visit with Dr. Vidya at Zing Dentistry, Anna Nagar East, Chennai. Mon–Sat: 10:00 AM – 8:00 PM (Sun: by appointment only). Call +91 98415 84996.',
     url: 'https://zingdentistry.in/book',
     type: 'website',
     images: [

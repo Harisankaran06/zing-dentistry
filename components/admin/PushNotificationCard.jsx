@@ -221,11 +221,11 @@ export default function PushNotificationCard() {
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-sm border border-[#3D1F5C]/8 p-5 sm:p-7 space-y-5">
-      <div className="flex items-center justify-between flex-wrap gap-3 border-b border-pink-50 pb-3">
+    <div className="bg-white rounded-3xl shadow-sm border border-[#311B40]/8 p-5 sm:p-7 space-y-5">
+      <div className="flex items-center justify-between flex-wrap gap-3 border-b border-[#EABDE6]/35 pb-3">
         <div className="flex items-center gap-2">
-          <Bell className="w-5 h-5 text-[#F0507B]" />
-          <h2 className="font-semibold text-lg text-[#3D1F5C]">
+          <Bell className="w-5 h-5 text-[#AA60C8]" />
+          <h2 className="font-semibold text-lg text-[#311B40]">
             Appointment Push Alerts (App Notifications)
           </h2>
         </div>
@@ -245,7 +245,7 @@ export default function PushNotificationCard() {
 
       <p className="text-sm text-gray-600 leading-relaxed">
         Receive instant phone notifications whenever a patient submits a new appointment request on{' '}
-        <span className="font-medium text-[#3D1F5C]">/book</span>. Alerts stay private and do not show patient phone numbers on the lock screen.
+        <span className="font-medium text-[#311B40]">/book</span>. Alerts stay private and do not show patient phone numbers on the lock screen.
       </p>
 
       {message && (
@@ -277,7 +277,7 @@ export default function PushNotificationCard() {
               type="button"
               onClick={handleEnable}
               disabled={loading || working}
-              className="flex items-center gap-2 bg-[#F0507B] hover:bg-[#e13f68] text-white font-medium px-5 py-2.5 rounded-full text-sm transition-colors disabled:opacity-60"
+              className="flex items-center gap-2 bg-[#AA60C8] hover:bg-[#944CB3] text-white font-medium px-5 py-2.5 rounded-full text-sm transition-colors disabled:opacity-60"
             >
               <Bell className="w-4 h-4" />
               {working ? 'Enabling...' : 'Enable Appointment Alerts'}
@@ -288,7 +288,7 @@ export default function PushNotificationCard() {
                 type="button"
                 onClick={handleTest}
                 disabled={testing}
-                className="flex items-center gap-2 bg-[#3D1F5C] hover:bg-[#2b1642] text-white font-medium px-5 py-2.5 rounded-full text-sm transition-colors disabled:opacity-60"
+                className="flex items-center gap-2 bg-[#311B40] hover:bg-[#261333] text-white font-medium px-5 py-2.5 rounded-full text-sm transition-colors disabled:opacity-60"
               >
                 <Send className="w-4 h-4" />
                 {testing ? 'Sending...' : 'Send Test Alert'}
@@ -314,9 +314,9 @@ export default function PushNotificationCard() {
         </div>
       )}
 
-      <div className="bg-[#FBF7F5] border border-pink-100 rounded-xl p-4 text-xs text-gray-600 space-y-1.5">
-        <p className="font-semibold text-[#3D1F5C] flex items-center gap-1.5">
-          <Smartphone className="w-3.5 h-3.5 text-[#F0507B]" /> Install as a Phone App
+      <div className="bg-[#FCF9FC] border border-[#EABDE6]/60 rounded-xl p-4 text-xs text-gray-600 space-y-1.5">
+        <p className="font-semibold text-[#311B40] flex items-center gap-1.5">
+          <Smartphone className="w-3.5 h-3.5 text-[#AA60C8]" /> Install as a Phone App
         </p>
         <p>
           <strong>Android:</strong> Open this page in Chrome → tap menu (⋮) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.

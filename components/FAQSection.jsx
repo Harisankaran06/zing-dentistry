@@ -47,42 +47,41 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-[#FBF7F5] to-white">
+    <section className="py-16 sm:py-20 bg-[#FFDFEF]/25">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-1.5 bg-[#F0507B]/10 text-[#F0507B] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-[#F0507B]/20 mb-3">
-            <HelpCircle className="w-3.5 h-3.5" /> Patient FAQ Guide
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <span className="inline-flex items-center gap-1.5 bg-white text-[#AA60C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-[#EABDE6] mb-3">
+            <HelpCircle className="w-3.5 h-3.5" /> FAQ
           </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#3D1F5C]">
-            Frequently Asked Dental Questions
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#311B40]">
+            Common Questions
           </h2>
-          <p className="text-sm text-gray-600 mt-2 max-w-lg mx-auto">
-            Everything you need to know about our gentle dental care, root canals, teeth whitening, and clinic visits in Anna Nagar East.
-          </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-pink-100/80 shadow-sm overflow-hidden transition-all duration-200"
+                className="bg-white rounded-2xl border border-[#EABDE6]/60 shadow-xs overflow-hidden transition-all duration-200"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                   className="w-full flex items-center justify-between p-5 text-left focus:outline-none"
                 >
-                  <span className="font-serif font-semibold text-[#3D1F5C] text-base sm:text-lg pr-4">
+                  <span className="font-serif font-semibold text-[#311B40] text-base pr-4">
                     {faq.q}
                   </span>
                   <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center text-[#F0507B] bg-pink-50 transition-transform duration-300 shrink-0 ${
-                      isOpen ? 'rotate-180 bg-[#F0507B] text-white' : ''
+                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 shrink-0 ${
+                      isOpen
+                        ? 'rotate-180 bg-[#AA60C8] text-white'
+                        : 'bg-[#FFDFEF]/60 text-[#AA60C8]'
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -90,7 +89,7 @@ export default function FAQSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 text-sm text-gray-600 leading-relaxed border-t border-pink-50/60 pt-3 animate-in fade-in duration-150">
+                  <div className="px-5 pb-5 text-sm text-[#311B40]/75 leading-relaxed border-t border-[#EABDE6]/30 pt-3">
                     {faq.a}
                   </div>
                 )}

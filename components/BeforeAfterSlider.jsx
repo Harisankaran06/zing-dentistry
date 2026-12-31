@@ -65,7 +65,7 @@ export default function BeforeAfterSlider({
   }, [isDragging, handleMouseMove, handleMouseUp, handleTouchMove]);
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-pink-100/80 transition-all hover:shadow-xl group">
+    <div className="bg-white rounded-3xl overflow-hidden shadow-[0_8px_28px_rgba(49,27,64,0.07)] border border-[#EABDE6]/60 transition-all hover:shadow-[0_12px_36px_rgba(170,96,200,0.14)] group">
       {/* Slider Visual Container */}
       <div
         ref={containerRef}
@@ -75,7 +75,7 @@ export default function BeforeAfterSlider({
         aria-valuemax={100}
         aria-valuenow={Math.round(sliderPosition)}
         tabIndex={0}
-        className="relative aspect-[16/9] w-full overflow-hidden select-none cursor-ew-resize touch-none bg-[#FBF7F5] focus:outline-none focus:ring-2 focus:ring-[#F0507B]"
+        className="relative aspect-[16/9] w-full overflow-hidden select-none cursor-ew-resize touch-none bg-[#FCF9FC] focus:outline-none focus:ring-2 focus:ring-[#D69ADE]"
         onMouseDown={(e) => {
           setIsDragging(true);
           handleMove(e.clientX);
@@ -96,7 +96,7 @@ export default function BeforeAfterSlider({
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
           draggable={false}
         />
-        <div className="absolute bottom-3 right-3 bg-[#3D1F5C]/80 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm z-10 pointer-events-none">
+        <div className="absolute bottom-3 right-3 bg-[#311B40]/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm z-10 pointer-events-none">
           AFTER
         </div>
 
@@ -111,31 +111,31 @@ export default function BeforeAfterSlider({
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
             draggable={false}
           />
-          <div className="absolute bottom-3 left-3 bg-[#F0507B]/90 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm z-10 pointer-events-none">
+          <div className="absolute bottom-3 left-3 bg-[#AA60C8]/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm z-10 pointer-events-none">
             BEFORE
           </div>
         </div>
 
         {/* DRAG HANDLE BAR */}
         <div
-          className="absolute top-0 bottom-0 w-1 bg-white shadow-2xl z-20 pointer-events-none"
-          style={{ left: `calc(${sliderPosition}% - 2px)` }}
+          className="absolute top-0 bottom-0 w-0.5 bg-white shadow-2xl z-20 pointer-events-none"
+          style={{ left: `calc(${sliderPosition}% - 1px)` }}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-[#3D1F5C] shadow-lg flex items-center justify-center border-2 border-[#F0507B] text-xs transition-transform active:scale-110">
-            <MoveHorizontal className="w-4 h-4 text-[#F0507B]" />
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-[#311B40] shadow-lg flex items-center justify-center border-2 border-[#D69ADE] text-xs transition-transform active:scale-110">
+            <MoveHorizontal className="w-4 h-4 text-[#AA60C8]" />
           </div>
         </div>
       </div>
 
       {/* Info Card */}
-      <div className="p-5 bg-gradient-to-b from-white to-[#FBF7F5]">
+      <div className="p-5 sm:p-6 bg-white">
         {category && (
-          <span className="inline-block bg-[#F0507B]/10 text-[#F0507B] text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2 border border-[#F0507B]/20">
+          <span className="inline-block bg-[#FFDFEF]/60 text-[#311B40] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2 border border-[#EABDE6]">
             {category}
           </span>
         )}
-        <h3 className="text-lg font-serif font-bold text-[#3D1F5C] mb-1">{title}</h3>
-        <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{description}</p>
+        <h3 className="text-lg font-serif font-bold text-[#311B40] mb-1">{title}</h3>
+        <p className="text-xs sm:text-sm text-[#311B40]/65 leading-relaxed">{description}</p>
       </div>
     </div>
   );

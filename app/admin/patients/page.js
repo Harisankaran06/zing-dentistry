@@ -106,10 +106,10 @@ function PatientsListContent() {
       {/* Header */}
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F0507B]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#AA60C8]">
             Zing Dentistry · Directory
           </p>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D1F5C] mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#311B40] mt-0.5">
             Patients
           </h1>
           <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
@@ -119,7 +119,7 @@ function PatientsListContent() {
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center gap-2 bg-[#F0507B] hover:bg-[#e13f68] text-white font-semibold px-4 sm:px-5 py-2.5 rounded-2xl text-sm transition-all shadow-md shadow-[#F0507B]/25 shrink-0"
+          className="inline-flex items-center gap-2 bg-[#AA60C8] hover:bg-[#944CB3] text-white font-semibold px-4 sm:px-5 py-2.5 rounded-2xl text-sm transition-all shadow-md shadow-[#AA60C8]/25 shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add Patient</span>
@@ -127,20 +127,20 @@ function PatientsListContent() {
       </div>
 
       {/* Search Strip */}
-      <div className="bg-white rounded-2xl p-2 shadow-sm border border-[#3D1F5C]/8 flex items-center gap-2">
+      <div className="bg-white rounded-2xl p-2 shadow-sm border border-[#311B40]/8 flex items-center gap-2">
         <div className="relative flex-1">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             placeholder="Search by name, phone, or occupation..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-[#FAF8FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F0507B]/30 transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-[#FCF9FC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#AA60C8]/30 transition-colors"
           />
         </div>
         {query && (
           <button
             onClick={() => setQuery('')}
-            className="text-xs font-medium text-gray-500 hover:text-[#3D1F5C] px-3 py-2"
+            className="text-xs font-medium text-gray-500 hover:text-[#311B40] px-3 py-2"
           >
             Clear
           </button>
@@ -149,16 +149,16 @@ function PatientsListContent() {
 
       {/* Patients List */}
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-3xl shadow-sm border border-[#3D1F5C]/8 p-12 text-center">
-          <User className="w-10 h-10 text-[#3D1F5C]/25 mx-auto mb-3" />
-          <p className="text-[#3D1F5C] font-semibold">No patients found</p>
+        <div className="bg-white rounded-3xl shadow-sm border border-[#311B40]/8 p-12 text-center">
+          <User className="w-10 h-10 text-[#311B40]/25 mx-auto mb-3" />
+          <p className="text-[#311B40] font-semibold">No patients found</p>
           <p className="text-sm text-gray-400 mt-1">
             {query ? 'Try matching a different search term' : 'Get started by adding your first patient'}
           </p>
           {!query && (
             <button
               onClick={() => setIsModalOpen(true)}
-              className="mt-4 inline-flex items-center gap-2 bg-[#F0507B] text-white font-semibold px-5 py-2.5 rounded-2xl text-sm shadow-sm"
+              className="mt-4 inline-flex items-center gap-2 bg-[#AA60C8] text-white font-semibold px-5 py-2.5 rounded-2xl text-sm shadow-sm"
             >
               <Plus className="w-4 h-4" />
               Add Patient
@@ -174,23 +174,23 @@ function PatientsListContent() {
               return (
                 <div
                   key={p.id}
-                  className="bg-white rounded-2xl shadow-sm border border-[#3D1F5C]/8 p-4 space-y-3"
+                  className="bg-white rounded-2xl shadow-sm border border-[#311B40]/8 p-4 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#3D1F5C] to-[#6B3B96] text-white font-bold flex items-center justify-center text-sm shrink-0 shadow-xs">
+                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#311B40] to-[#AA60C8] text-white font-bold flex items-center justify-center text-sm shrink-0 shadow-xs">
                         {p.name.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
                         <Link
                           href={`/admin/patients/${p.id}`}
-                          className="font-bold text-[#3D1F5C] text-base truncate block"
+                          className="font-bold text-[#311B40] text-base truncate block"
                         >
                           {p.name}
                         </Link>
                         <a
                           href={`tel:${p.contact_no}`}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#F0507B] mt-0.5"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#AA60C8] mt-0.5"
                         >
                           <Phone className="w-3 h-3" />
                           {p.contact_no}
@@ -199,7 +199,7 @@ function PatientsListContent() {
                     </div>
 
                     {visitCount > 0 && (
-                      <span className="shrink-0 text-[10.5px] font-semibold text-[#3D1F5C] bg-[#F6F2F9] border border-[#3D1F5C]/10 rounded-full px-2.5 py-0.5">
+                      <span className="shrink-0 text-[10.5px] font-semibold text-[#311B40] bg-[#FCF9FC] border border-[#311B40]/10 rounded-full px-2.5 py-0.5">
                         {visitCount} visit{visitCount === 1 ? '' : 's'}
                       </span>
                     )}
@@ -208,37 +208,37 @@ function PatientsListContent() {
                   {(p.age || p.sex || p.appointment_date || p.occupation) && (
                     <div className="flex flex-wrap items-center gap-2 text-xs text-gray-600">
                       {(p.age || p.sex) && (
-                        <span className="bg-[#FAF8FC] border border-[#3D1F5C]/8 rounded-lg px-2.5 py-1">
+                        <span className="bg-[#FCF9FC] border border-[#311B40]/8 rounded-lg px-2.5 py-1">
                           {p.age ? `${p.age} yrs` : ''}
                           {p.age && p.sex ? ' · ' : ''}
                           {p.sex || ''}
                         </span>
                       )}
                       {p.appointment_date && (
-                        <span className="inline-flex items-center gap-1 bg-[#FAF8FC] border border-[#3D1F5C]/8 rounded-lg px-2.5 py-1">
-                          <Calendar className="w-3 h-3 text-[#F0507B]" />
+                        <span className="inline-flex items-center gap-1 bg-[#FCF9FC] border border-[#311B40]/8 rounded-lg px-2.5 py-1">
+                          <Calendar className="w-3 h-3 text-[#AA60C8]" />
                           {p.appointment_date}
                         </span>
                       )}
                       {p.occupation && (
-                        <span className="bg-[#FAF8FC] border border-[#3D1F5C]/8 rounded-lg px-2.5 py-1">
+                        <span className="bg-[#FCF9FC] border border-[#311B40]/8 rounded-lg px-2.5 py-1">
                           {p.occupation}
                         </span>
                       )}
                     </div>
                   )}
 
-                  <div className="flex items-center gap-2 pt-2 border-t border-pink-50">
+                  <div className="flex items-center gap-2 pt-2 border-t border-[#EABDE6]/35">
                     <Link
                       href={`/admin/patients/${p.id}`}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#3D1F5C] text-white text-xs font-semibold py-2.5 rounded-xl"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#311B40] text-white text-xs font-semibold py-2.5 rounded-xl"
                     >
                       View Record <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <a
                       href={`tel:${p.contact_no}`}
                       aria-label={`Call ${p.name}`}
-                      className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-purple-50 text-[#F0507B] border border-purple-100"
+                      className="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[#FFDFEF]/40 text-[#AA60C8] border border-[#EABDE6]/60"
                     >
                       <Phone className="w-4 h-4" />
                     </a>
@@ -260,10 +260,10 @@ function PatientsListContent() {
           </div>
 
           {/* Desktop Table Layout */}
-          <div className="hidden md:block bg-white rounded-3xl shadow-sm border border-[#3D1F5C]/8 overflow-hidden">
+          <div className="hidden md:block bg-white rounded-3xl shadow-sm border border-[#311B40]/8 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-[#FAF8FC] border-b border-[#3D1F5C]/8 text-[11px] font-semibold uppercase tracking-wider text-[#3D1F5C]/60">
+                <thead className="bg-[#FCF9FC] border-b border-[#311B40]/8 text-[11px] font-semibold uppercase tracking-wider text-[#311B40]/60">
                   <tr>
                     <th className="py-4 px-6">Patient Name</th>
                     <th className="py-4 px-6">Contact Number</th>
@@ -272,25 +272,25 @@ function PatientsListContent() {
                     <th className="py-4 px-6 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-pink-50">
+                <tbody className="divide-y divide-[#EABDE6]/35">
                   {filtered.map((p) => {
                     const visitCount = p.visits?.[0]?.count ?? 0;
                     return (
-                      <tr key={p.id} className="hover:bg-[#FAF8FC] transition-colors">
+                      <tr key={p.id} className="hover:bg-[#FCF9FC] transition-colors">
                         <td className="py-4 px-6">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3D1F5C] to-[#6B3B96] text-white font-semibold flex items-center justify-center text-sm shrink-0">
+                            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#311B40] to-[#AA60C8] text-white font-semibold flex items-center justify-center text-sm shrink-0">
                               {p.name.charAt(0).toUpperCase()}
                             </div>
                             <div>
                               <Link
                                 href={`/admin/patients/${p.id}`}
-                                className="font-semibold text-[#3D1F5C] hover:text-[#F0507B] transition-colors"
+                                className="font-semibold text-[#311B40] hover:text-[#AA60C8] transition-colors"
                               >
                                 {p.name}
                               </Link>
                               {visitCount > 0 && (
-                                <span className="ml-2 inline-block text-[11px] font-medium text-[#3D1F5C] bg-[#F6F2F9] border border-[#3D1F5C]/10 rounded-full px-2 py-0.5">
+                                <span className="ml-2 inline-block text-[11px] font-medium text-[#311B40] bg-[#FCF9FC] border border-[#311B40]/10 rounded-full px-2 py-0.5">
                                   {visitCount} visit{visitCount === 1 ? '' : 's'}
                                 </span>
                               )}
@@ -301,7 +301,7 @@ function PatientsListContent() {
                           </div>
                         </td>
                         <td className="py-4 px-6 text-gray-600 font-medium">
-                          <a href={`tel:${p.contact_no}`} className="inline-flex items-center gap-2 hover:text-[#F0507B]">
+                          <a href={`tel:${p.contact_no}`} className="inline-flex items-center gap-2 hover:text-[#AA60C8]">
                             <Phone className="w-3.5 h-3.5 text-gray-400" />
                             <span>{p.contact_no}</span>
                           </a>
@@ -318,7 +318,7 @@ function PatientsListContent() {
                         <td className="py-4 px-6 text-gray-600">
                           {p.appointment_date ? (
                             <div className="flex items-center gap-1.5">
-                              <Calendar className="w-3.5 h-3.5 text-[#F0507B]" />
+                              <Calendar className="w-3.5 h-3.5 text-[#AA60C8]" />
                               <span>{p.appointment_date}</span>
                             </div>
                           ) : (
@@ -329,7 +329,7 @@ function PatientsListContent() {
                           <div className="inline-flex items-center justify-end gap-3">
                             <Link
                               href={`/admin/patients/${p.id}`}
-                              className="inline-flex items-center gap-1 text-sm font-semibold text-[#F0507B] hover:text-[#e13f68]"
+                              className="inline-flex items-center gap-1 text-sm font-semibold text-[#AA60C8] hover:text-[#944CB3]"
                             >
                               View Record <ArrowRight className="w-4 h-4" />
                             </Link>
@@ -368,7 +368,7 @@ function PatientsListContent() {
       {/* Delete Confirmation Modal */}
       {patientToDelete && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#3D1F5C]/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#311B40]/40 p-4"
           onClick={() => !deleting && setPatientToDelete(null)}
         >
           <div
@@ -389,14 +389,14 @@ function PatientsListContent() {
                 <Trash2 className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-serif text-lg font-bold text-[#3D1F5C]">Delete Patient?</h2>
+                <h2 className="font-serif text-lg font-bold text-[#311B40]">Delete Patient?</h2>
                 <p className="text-xs text-gray-500">This action cannot be undone.</p>
               </div>
             </div>
 
             <p className="text-sm text-gray-600 leading-relaxed">
               Are you sure you want to delete{' '}
-              <span className="font-semibold text-[#3D1F5C]">{patientToDelete.name}</span>
+              <span className="font-semibold text-[#311B40]">{patientToDelete.name}</span>
               {(patientToDelete.visits?.[0]?.count ?? 0) > 0
                 ? ` and their ${patientToDelete.visits[0].count} visit record(s)`
                 : ''}

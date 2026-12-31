@@ -119,19 +119,19 @@ export default function AdminGallery() {
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex justify-between items-center flex-wrap gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F0507B]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#AA60C8]">
             Zing Dentistry · Portfolio
           </p>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D1F5C] mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#311B40] mt-0.5">
             Smile Gallery
           </h1>
         </div>
-        <Link href="/admin" className="text-sm font-semibold text-[#3D1F5C] hover:text-[#F0507B]">
+        <Link href="/admin" className="text-sm font-semibold text-[#311B40] hover:text-[#AA60C8]">
           ← Back to dashboard
         </Link>
       </div>
 
-        <form onSubmit={handleUpload} className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 mb-8">
+        <form onSubmit={handleUpload} className="bg-white rounded-2xl shadow-sm border border-[#EABDE6]/60 p-6 mb-8">
           <h2 className="text-lg font-semibold text-purple-900 mb-4">Add a before / after</h2>
 
           <input
@@ -173,7 +173,7 @@ export default function AdminGallery() {
           <button
             type="submit"
             disabled={uploading}
-            className="bg-pink-500 hover:bg-pink-600 text-white font-semibold px-6 py-2 rounded-full disabled:opacity-60"
+            className="bg-[#FFDFEF]/550 hover:bg-pink-600 text-white font-semibold px-6 py-2 rounded-full disabled:opacity-60"
           >
             {uploading ? 'Uploading…' : 'Upload'}
           </button>
@@ -184,7 +184,7 @@ export default function AdminGallery() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {transformations.map((t) => (
-              <div key={t.id} className="bg-white rounded-xl border border-pink-100 overflow-hidden">
+              <div key={t.id} className="bg-white rounded-xl border border-[#EABDE6]/60 overflow-hidden">
                 <div className="grid grid-cols-2">
                   <div className="relative">
                     <img src={getUrl(t.before_path)} alt="Before" className="w-full h-32 object-cover" />

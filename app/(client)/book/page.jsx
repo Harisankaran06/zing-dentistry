@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { Clock, Phone, ArrowLeft } from 'lucide-react';
+import { Clock, Phone, MapPin, ArrowLeft, CheckCircle2, Calendar } from 'lucide-react';
 
 const TIME_SLOTS = ['Morning 10-1', 'Afternoon 1-4', 'Evening 4-8'];
 
@@ -31,12 +31,12 @@ export default function BookPage() {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setLoading(false);
-        setError(json.error || "Couldn't send your request. Please try again or call us at +91 98415 84996.");
+        setError(json.error || "Couldn't send your request. Please try again or call +91 98415 84996.");
         return;
       }
     } catch {
       setLoading(false);
-      setError("Couldn't send your request. Please try again or call us at +91 98415 84996.");
+      setError("Couldn't send your request. Please try again or call +91 98415 84996.");
       return;
     }
 
@@ -46,26 +46,30 @@ export default function BookPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FBF7F5] px-4 py-16">
-        <div className="bg-white rounded-3xl shadow-md border border-pink-100 p-8 sm:p-10 max-w-md text-center">
-          <div className="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-100">
-            ✓
+      <div className="min-h-[80vh] flex items-center justify-center bg-gradient-to-br from-[#FCF9FC] via-[#FFDFEF]/50 to-[#EABDE6]/30 px-4 py-16">
+        <div className="bg-white rounded-3xl shadow-[0_20px_50px_rgba(170,96,200,0.14)] border border-[#EABDE6]/70 p-8 sm:p-10 max-w-md w-full text-center space-y-5">
+          <div className="w-16 h-16 bg-[#FFDFEF]/70 text-[#AA60C8] rounded-full flex items-center justify-center mx-auto border border-[#EABDE6]">
+            <CheckCircle2 className="w-8 h-8" strokeWidth={2} />
           </div>
-          <h1 className="text-2xl font-serif font-bold text-[#3D1F5C] mb-3">
-            Appointment Request Sent
-          </h1>
-          <p className="text-gray-600 text-sm mb-6 leading-relaxed">
-            Thank you for choosing Zing Dentistry in Anna Nagar East. Our team will contact you shortly to confirm your consultation slot with Dr. Vidya.
-          </p>
-          <div className="border-t border-pink-50 pt-4 text-xs text-gray-500 mb-6">
-            <p>Clinic: Anna Nagar East, Chennai</p>
-            <p>Phone: +91 98415 84996</p>
+          <div>
+            <h1 className="text-2xl font-serif font-bold text-[#311B40] mb-2">
+              Request Received
+            </h1>
+            <p className="text-[#311B40]/70 text-sm leading-relaxed">
+              Thank you! Our team will call you shortly to confirm your slot with Dr. Vidya.
+            </p>
+          </div>
+          <div className="bg-[#FCF9FC] border border-[#EABDE6]/50 rounded-2xl p-4 text-xs text-[#311B40]/70 space-y-1">
+            <p className="font-semibold text-[#311B40]">Zing Dentistry · Anna Nagar East</p>
+            <a href="tel:+919841584996" className="text-[#AA60C8] font-semibold inline-block">
+              +91 98415 84996
+            </a>
           </div>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F0507B] hover:text-[#e13f68]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#AA60C8] hover:text-[#311B40] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Return to Homepage
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
           </Link>
         </div>
       </div>
@@ -73,133 +77,136 @@ export default function BookPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF7F5] py-12 px-4 sm:px-6">
-      <div className="max-w-md mx-auto mb-4">
+    <main className="min-h-screen bg-gradient-to-br from-[#FCF9FC] via-[#FFDFEF]/45 to-[#EABDE6]/25 py-12 px-4 sm:px-6">
+      <div className="max-w-lg mx-auto">
         <Link
           href="/"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-[#3D1F5C]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#311B40]/60 hover:text-[#AA60C8] mb-5 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
         </Link>
-      </div>
 
-      <div className="bg-white rounded-3xl shadow-sm border border-pink-100/80 p-6 sm:p-8 max-w-md mx-auto">
-        <div className="mb-6">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#F0507B] bg-[#F0507B]/10 px-2.5 py-0.5 rounded-full">
-            Online Consultation
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D1F5C] mt-2 mb-1">
-            Book an Appointment
-          </h1>
-          <p className="text-xs text-gray-500">
-            Zing Dentistry · Anna Nagar East, Chennai
-          </p>
-
-          <div className="mt-3 flex items-center gap-4 text-[11px] text-gray-600 border-t border-pink-50/80 pt-2">
-            <span className="flex items-center gap-1">
-              <Clock className="w-3 h-3 text-[#F0507B]" /> Mon–Sat 10am–8pm
+        <div className="bg-white rounded-3xl shadow-[0_20px_50px_rgba(170,96,200,0.12)] border border-[#EABDE6]/70 overflow-hidden">
+          {/* Soft Orchid Card Header */}
+          <div className="bg-gradient-to-r from-[#AA60C8] to-[#D69ADE] px-6 sm:px-8 py-6 text-white">
+            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full mb-3">
+              <Calendar className="w-3 h-3" /> Quick Booking
             </span>
-            <a
-              href="tel:+919841584996"
-              className="flex items-center gap-1 text-[#F0507B] font-medium"
-            >
-              <Phone className="w-3 h-3" /> +91 98415 84996
-            </a>
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold">
+              Book an Appointment
+            </h1>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/90">
+              <span className="flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5" /> Anna Nagar East
+              </span>
+              <span className="flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5" /> Mon–Sat · 10 AM – 8 PM · Sun: By appointment
+              </span>
+              <a href="tel:+919841584996" className="flex items-center gap-1 font-semibold underline-offset-2 hover:underline">
+                <Phone className="w-3.5 h-3.5" /> +91 98415 84996
+              </a>
+            </div>
           </div>
+
+          <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-4">
+            <div>
+              <label className="block text-xs font-semibold text-[#311B40] mb-1.5">
+                Full Name *
+              </label>
+              <input
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="w-full border border-[#EABDE6]/80 bg-[#FCF9FC] focus:bg-white rounded-xl px-4 py-3 text-sm text-[#311B40] placeholder:text-[#311B40]/35 focus:outline-none focus:border-[#AA60C8] focus:ring-2 focus:ring-[#D69ADE]/40 transition-all"
+                placeholder="Your full name"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#311B40] mb-1.5">
+                Mobile Number *
+              </label>
+              <input
+                type="tel"
+                value={form.mobile_no}
+                onChange={(e) => setForm({ ...form, mobile_no: e.target.value })}
+                className="w-full border border-[#EABDE6]/80 bg-[#FCF9FC] focus:bg-white rounded-xl px-4 py-3 text-sm text-[#311B40] placeholder:text-[#311B40]/35 focus:outline-none focus:border-[#AA60C8] focus:ring-2 focus:ring-[#D69ADE]/40 transition-all"
+                placeholder="e.g. 98415 84996"
+                required
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#311B40] mb-1.5">
+                  Preferred Date *
+                </label>
+                <input
+                  type="date"
+                  value={form.preferred_date}
+                  onChange={(e) => setForm({ ...form, preferred_date: e.target.value })}
+                  className="w-full border border-[#EABDE6]/80 bg-[#FCF9FC] focus:bg-white rounded-xl px-4 py-3 text-sm text-[#311B40] focus:outline-none focus:border-[#AA60C8] focus:ring-2 focus:ring-[#D69ADE]/40 transition-all"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#311B40] mb-1.5">
+                  Time Slot *
+                </label>
+                <select
+                  value={form.time_slot}
+                  onChange={(e) => setForm({ ...form, time_slot: e.target.value })}
+                  className="w-full border border-[#EABDE6]/80 bg-[#FCF9FC] focus:bg-white rounded-xl px-4 py-3 text-sm text-[#311B40] focus:outline-none focus:border-[#AA60C8] focus:ring-2 focus:ring-[#D69ADE]/40 transition-all"
+                >
+                  {TIME_SLOTS.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#311B40] mb-1.5">
+                Reason for Visit <span className="text-[#311B40]/40 font-normal">(Optional)</span>
+              </label>
+              <textarea
+                value={form.reason}
+                onChange={(e) => setForm({ ...form, reason: e.target.value })}
+                className="w-full border border-[#EABDE6]/80 bg-[#FCF9FC] focus:bg-white rounded-xl px-4 py-3 text-sm text-[#311B40] placeholder:text-[#311B40]/35 focus:outline-none focus:border-[#AA60C8] focus:ring-2 focus:ring-[#D69ADE]/40 transition-all"
+                rows={3}
+                placeholder="Checkup, cleaning, toothache, whitening, aligners..."
+              />
+            </div>
+
+            <label className="flex items-center gap-2.5 text-xs text-[#311B40]/75 cursor-pointer pt-1">
+              <input
+                type="checkbox"
+                checked={form.is_existing_patient}
+                onChange={(e) => setForm({ ...form, is_existing_patient: e.target.checked })}
+                className="w-4 h-4 rounded accent-[#AA60C8]"
+              />
+              <span>I&apos;m an existing patient</span>
+            </label>
+
+            {error && (
+              <p className="text-xs text-red-600 bg-red-50 border border-red-200 p-3 rounded-xl">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-[#AA60C8] hover:bg-[#944CB3] text-white font-semibold text-sm py-3.5 rounded-full transition-all duration-200 disabled:opacity-60 shadow-md shadow-[#AA60C8]/25 hover:-translate-y-0.5"
+            >
+              {loading ? 'Sending Request…' : 'Request Appointment'}
+            </button>
+          </form>
         </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
-              Full Name *
-            </label>
-            <input
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full border border-pink-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F0507B] focus:ring-1 focus:ring-[#F0507B]"
-              placeholder="Your full name"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
-              Mobile Number *
-            </label>
-            <input
-              type="tel"
-              value={form.mobile_no}
-              onChange={(e) => setForm({ ...form, mobile_no: e.target.value })}
-              className="w-full border border-pink-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F0507B] focus:ring-1 focus:ring-[#F0507B]"
-              placeholder="e.g. 98415 84996"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
-              Preferred Date *
-            </label>
-            <input
-              type="date"
-              value={form.preferred_date}
-              onChange={(e) => setForm({ ...form, preferred_date: e.target.value })}
-              className="w-full border border-pink-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F0507B] focus:ring-1 focus:ring-[#F0507B]"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
-              Preferred Time Slot *
-            </label>
-            <select
-              value={form.time_slot}
-              onChange={(e) => setForm({ ...form, time_slot: e.target.value })}
-              className="w-full border border-pink-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F0507B] focus:ring-1 focus:ring-[#F0507B] bg-white"
-            >
-              {TIME_SLOTS.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
-              Reason for Visit (Optional)
-            </label>
-            <textarea
-              value={form.reason}
-              onChange={(e) => setForm({ ...form, reason: e.target.value })}
-              className="w-full border border-pink-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F0507B] focus:ring-1 focus:ring-[#F0507B]"
-              rows={3}
-              placeholder="e.g. Toothache, teeth whitening, root canal, aligners checkup..."
-            />
-          </div>
-
-          <label className="flex items-center gap-2 text-xs text-gray-700 cursor-pointer pt-1">
-            <input
-              type="checkbox"
-              checked={form.is_existing_patient}
-              onChange={(e) => setForm({ ...form, is_existing_patient: e.target.checked })}
-              className="rounded text-[#F0507B] focus:ring-[#F0507B]"
-            />
-            <span>I am an existing patient at Zing Dentistry</span>
-          </label>
-
-          {error && <p className="text-xs text-red-600 bg-red-50 p-2.5 rounded-lg">{error}</p>}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-[#F0507B] hover:bg-[#e13f68] text-white font-bold py-3.5 rounded-full transition-all duration-200 disabled:opacity-60 shadow-lg shadow-[#F0507B]/30 hover:scale-[1.01]"
-          >
-            {loading ? 'Sending Request…' : 'Request Appointment'}
-          </button>
-        </form>
       </div>
-    </div>
+    </main>
   );
 }

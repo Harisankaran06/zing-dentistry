@@ -7,14 +7,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Brand tokens — derived from the Zing Dentistry tooth-mark logo
+        // Brand tokens — soft orchid palette anchored on #D69ADE
         brand: {
-          plum:   "#5B2A86", // deep purple — headings, primary buttons
-          orchid: "#9B4FCE", // mid purple — accents, hover states
-          bloom:  "#E85D9C", // pink — secondary accent, highlights
-          petal:  "#FDEBF3", // pale pink — section backgrounds
-          mist:   "#F7F3FA", // pale lavender — alt section backgrounds
-          ink:    "#2B1B3D", // near-black plum — body text
+          plum:   "#311B40", // deep plum ink — headings, footer, strong contrast
+          orchid: "#AA60C8", // rich orchid — primary buttons, key accents
+          soft:   "#D69ADE", // signature orchid — highlights, gradients, rings
+          lilac:  "#EABDE6", // blush lilac — borders, subtle badges
+          petal:  "#FFDFEF", // petal mist — soft alternating backgrounds
+          mist:   "#FCF9FC", // ivory orchid — clean page canvas
+          bloom:  "#AA60C8", // alias kept for backwards compatibility
+          ink:    "#311B40", // body heading ink
         },
       },
       fontFamily: {

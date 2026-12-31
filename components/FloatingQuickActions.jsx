@@ -24,7 +24,7 @@ export default function FloatingQuickActions() {
 
           <a
             href="tel:+919841584996"
-            className="flex items-center gap-3 bg-[#3D1F5C] hover:bg-[#2b1642] text-white text-xs font-bold py-2.5 px-4 rounded-full shadow-lg transition-transform hover:scale-105"
+            className="flex items-center gap-3 bg-[#311B40] hover:bg-[#46275B] text-white text-xs font-bold py-2.5 px-4 rounded-full shadow-lg transition-transform hover:scale-105"
           >
             <span>Call Clinic Direct</span>
             <Phone className="w-4 h-4" />
@@ -32,7 +32,7 @@ export default function FloatingQuickActions() {
 
           <Link
             href="/book"
-            className="flex items-center gap-3 bg-[#F0507B] hover:bg-[#e13f68] text-white text-xs font-bold py-2.5 px-4 rounded-full shadow-lg transition-transform hover:scale-105"
+            className="flex items-center gap-3 bg-[#AA60C8] hover:bg-[#944CB3] text-white text-xs font-bold py-2.5 px-4 rounded-full shadow-lg transition-transform hover:scale-105"
           >
             <span>Book Online</span>
             <Calendar className="w-4 h-4" />
@@ -43,8 +43,8 @@ export default function FloatingQuickActions() {
       {/* Main Toggle Trigger */}
       <button
         onClick={() => setOpen(!open)}
-        className={`w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-white transition-all duration-300 ${
-          open ? 'bg-gray-800 rotate-90 scale-95' : 'bg-[#F0507B] hover:bg-[#e13f68] hover:scale-105 ring-4 ring-[#F0507B]/30'
+        className={`w-14 h-14 rounded-full shadow-xl flex items-center justify-center text-white transition-all duration-300 ${
+          open ? 'bg-[#311B40] rotate-90 scale-95' : 'bg-[#AA60C8] hover:bg-[#944CB3] hover:scale-105 ring-4 ring-[#D69ADE]/40'
         }`}
         aria-label="Quick Actions"
       >

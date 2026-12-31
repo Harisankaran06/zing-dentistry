@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabaseClient';
 
 const STATUS_BADGE = {
   pending: 'bg-amber-50 text-amber-700 border border-amber-200',
-  confirmed: 'bg-[#F0507B]/10 text-[#F0507B] border border-[#F0507B]/30',
+  confirmed: 'bg-[#AA60C8]/10 text-[#AA60C8] border border-[#AA60C8]/30',
   cancelled: 'bg-gray-100 text-gray-500 border border-gray-200',
 };
 
@@ -166,10 +166,10 @@ export default function AdminAppointmentsPage() {
       {/* Header */}
       <div className="flex items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F0507B]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#AA60C8]">
             Zing Dentistry · Bookings
           </p>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D1F5C] mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#311B40] mt-0.5">
             Appointments
           </h1>
           <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
@@ -181,9 +181,9 @@ export default function AdminAppointmentsPage() {
           type="button"
           onClick={fetchAppointments}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-[#3D1F5C]/10 shadow-sm text-xs sm:text-sm font-semibold text-[#3D1F5C] hover:bg-pink-50 transition-colors disabled:opacity-60 shrink-0"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-[#311B40]/10 shadow-sm text-xs sm:text-sm font-semibold text-[#311B40] hover:bg-[#FFDFEF]/40 transition-colors disabled:opacity-60 shrink-0"
         >
-          <RefreshCw className={`w-4 h-4 text-[#F0507B] ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-4 h-4 text-[#AA60C8] ${loading ? 'animate-spin' : ''}`} />
           Refresh
         </button>
       </div>
@@ -199,14 +199,14 @@ export default function AdminAppointmentsPage() {
               onClick={() => setFilter(f.key)}
               className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors border ${
                 active
-                  ? 'bg-[#3D1F5C] text-white border-[#3D1F5C]'
-                  : 'bg-white text-[#3D1F5C] border-pink-100 hover:bg-pink-50'
+                  ? 'bg-[#311B40] text-white border-[#311B40]'
+                  : 'bg-white text-[#311B40] border-[#EABDE6]/60 hover:bg-[#FFDFEF]/40'
               }`}
             >
               <span>{f.label}</span>
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] ${
-                  active ? 'bg-white/20 text-white' : 'bg-[#FBF7F5] text-[#3D1F5C]/70'
+                  active ? 'bg-white/20 text-white' : 'bg-[#FCF9FC] text-[#311B40]/70'
                 }`}
               >
                 {counts[f.key]}
@@ -217,11 +217,11 @@ export default function AdminAppointmentsPage() {
       </div>
 
       {loading ? (
-        <div className="bg-white rounded-2xl border border-pink-100 p-8 text-center text-gray-500 text-sm">
+        <div className="bg-white rounded-2xl border border-[#EABDE6]/60 p-8 text-center text-gray-500 text-sm">
           Loading appointment requests…
         </div>
       ) : filteredAppointments.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-pink-100 p-8 text-center text-gray-500 text-sm">
+        <div className="bg-white rounded-2xl border border-[#EABDE6]/60 p-8 text-center text-gray-500 text-sm">
           No {filter === 'all' ? '' : filter} appointment requests found.
         </div>
       ) : (
@@ -231,14 +231,14 @@ export default function AdminAppointmentsPage() {
             {filteredAppointments.map((a) => (
               <div
                 key={a.id}
-                className="bg-white rounded-2xl shadow-sm border border-pink-100 p-4 space-y-3"
+                className="bg-white rounded-2xl shadow-sm border border-[#EABDE6]/60 p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#3D1F5C] text-base truncate">{a.name}</p>
+                    <p className="font-semibold text-[#311B40] text-base truncate">{a.name}</p>
                     <a
                       href={`tel:${a.mobile_no}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F0507B] mt-0.5"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#AA60C8] mt-0.5"
                     >
                       <Phone className="w-3.5 h-3.5" />
                       {a.mobile_no}
@@ -255,13 +255,13 @@ export default function AdminAppointmentsPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 text-xs text-gray-600">
-                  <span className="inline-flex items-center gap-1 bg-[#FBF7F5] border border-pink-100 rounded-lg px-2.5 py-1">
-                    <Calendar className="w-3.5 h-3.5 text-[#3D1F5C]/70" />
+                  <span className="inline-flex items-center gap-1 bg-[#FCF9FC] border border-[#EABDE6]/60 rounded-lg px-2.5 py-1">
+                    <Calendar className="w-3.5 h-3.5 text-[#311B40]/70" />
                     {a.preferred_date} · {a.time_slot}
                   </span>
 
                   {a.is_existing_patient && (
-                    <span className="inline-flex items-center gap-1 bg-purple-50 text-purple-700 border border-purple-100 rounded-lg px-2 py-1">
+                    <span className="inline-flex items-center gap-1 bg-[#FFDFEF]/40 text-purple-700 border border-[#EABDE6]/60 rounded-lg px-2 py-1">
                       <UserCheck className="w-3.5 h-3.5" />
                       Existing
                     </span>
@@ -275,12 +275,12 @@ export default function AdminAppointmentsPage() {
                   </p>
                 )}
 
-                <div className="flex items-center gap-2 pt-1 border-t border-pink-50">
+                <div className="flex items-center gap-2 pt-1 border-t border-[#EABDE6]/35">
                   <a
                     href={`tel:${a.mobile_no}`}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 text-[#3D1F5C] text-xs font-semibold border border-purple-100"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFDFEF]/40 text-[#311B40] text-xs font-semibold border border-[#EABDE6]/60"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#F0507B]" />
+                    <Phone className="w-3.5 h-3.5 text-[#AA60C8]" />
                     Call
                   </a>
 
@@ -289,7 +289,7 @@ export default function AdminAppointmentsPage() {
                     disabled={updatingId === a.id}
                     onChange={(e) => updateStatus(a.id, e.target.value)}
                     aria-label={`Update status for ${a.name}`}
-                    className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-xs font-medium bg-white text-[#3D1F5C] focus:outline-none focus:ring-2 focus:ring-[#F0507B]/40 disabled:opacity-60"
+                    className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-xs font-medium bg-white text-[#311B40] focus:outline-none focus:ring-2 focus:ring-[#AA60C8]/40 disabled:opacity-60"
                   >
                     <option value="pending">Pending</option>
                     <option value="confirmed">Confirmed</option>
@@ -301,10 +301,10 @@ export default function AdminAppointmentsPage() {
           </div>
 
           {/* Desktop Table Layout */}
-          <div className="hidden md:block bg-white rounded-3xl shadow-sm border border-[#3D1F5C]/8 p-6 overflow-x-auto">
+          <div className="hidden md:block bg-white rounded-3xl shadow-sm border border-[#311B40]/8 p-6 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-gray-500 border-b border-pink-100">
+                <tr className="text-left text-gray-500 border-b border-[#EABDE6]/60">
                   <th className="py-2 pr-4">Name</th>
                   <th className="py-2 pr-4">Mobile</th>
                   <th className="py-2 pr-4">Date / Slot</th>
@@ -316,10 +316,10 @@ export default function AdminAppointmentsPage() {
               </thead>
               <tbody>
                 {filteredAppointments.map((a) => (
-                  <tr key={a.id} className="border-b border-pink-50 last:border-0">
-                    <td className="py-3 pr-4 font-medium text-[#3D1F5C]">{a.name}</td>
+                  <tr key={a.id} className="border-b border-[#EABDE6]/35 last:border-0">
+                    <td className="py-3 pr-4 font-medium text-[#311B40]">{a.name}</td>
                     <td className="py-3 pr-4">
-                      <a href={`tel:${a.mobile_no}`} className="hover:text-[#F0507B]">
+                      <a href={`tel:${a.mobile_no}`} className="hover:text-[#AA60C8]">
                         {a.mobile_no}
                       </a>
                     </td>

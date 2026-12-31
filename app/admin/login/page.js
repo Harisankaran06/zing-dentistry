@@ -24,8 +24,8 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-purple-50 px-4">
-      <form onSubmit={handleLogin} className="bg-white rounded-2xl shadow-sm border border-pink-100 p-8 w-full max-w-sm">
+    <div className="min-h-screen flex items-center justify-center bg-[#FFDFEF]/40 px-4">
+      <form onSubmit={handleLogin} className="bg-white rounded-2xl shadow-sm border border-[#EABDE6]/60 p-8 w-full max-w-sm">
         <h1 className="text-2xl font-bold text-purple-900 mb-1">Zing Dentistry</h1>
         <p className="text-sm text-gray-500 mb-6">Staff login</p>
 
@@ -52,7 +52,7 @@ export default function AdminLogin() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-pink-500 hover:bg-pink-600 text-white font-semibold py-2 rounded-full transition-colors disabled:opacity-60"
+          className="w-full bg-[#FFDFEF]/550 hover:bg-pink-600 text-white font-semibold py-2 rounded-full transition-colors disabled:opacity-60"
         >
           {loading ? 'Signing in…' : 'Sign in'}
         </button>

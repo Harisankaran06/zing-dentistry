@@ -19,7 +19,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#3D1F5C',
+  themeColor: '#311B40',
 };
 
 export default function AdminLayout({ children }) {
